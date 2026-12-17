@@ -363,7 +363,7 @@ section{position:relative;padding:var(--sec) 0}
 .ev p.desc{color:var(--muted);font-size:.93em;margin-bottom:16px;flex:1}
 .ev .btn{align-self:flex-start}
 @media (min-width:640px){.events-grid{grid-template-columns:repeat(2,1fr)}}
-@media (min-width:1000px){.events-grid{grid-template-columns:repeat(6,1fr)}.ev{grid-column:span 2}.ev:nth-child(4){grid-column:2/span 2}.ev:nth-child(5){grid-column:4/span 2}}
+@media (min-width:1000px){.events-grid{grid-template-columns:repeat(6,1fr)}.ev{grid-column:span 2}}
 @media (min-width:640px) and (max-width:999px){.ev:last-child:nth-child(odd){grid-column:1/-1;max-width:calc(50% - 11px);justify-self:center;width:100%}}
 
 /* =========================================================
@@ -1272,16 +1272,18 @@ const CONFIG = {
 
   /* Events: image "" = placeholder. mapsUrl optional (built from address). */
   events: [
-    { title: "Haldi Ceremony",   date: "", time: "", venue: "[Venue]", address: "[Address]", image: "", mapsUrl: "",
-      description: "A joyful morning of turmeric, laughter and blessings to bring a golden glow to the couple." },
-    { title: "Mehendi Ceremony", date: "", time: "", venue: "[Venue]", address: "[Address]", image: "", mapsUrl: "",
-      description: "Intricate henna, folk songs and an afternoon full of colour with the women of both families." },
-    { title: "Sangeet Ceremony", date: "", time: "", venue: "[Venue]", address: "[Address]", image: "", mapsUrl: "",
-      description: "An evening of music, dance performances and celebration as two families become one." },
-    { title: "Wedding Ceremony", date: "2027-02-22", time: "20:00", venue: "[Venue]", address: "[Address]", image: "", mapsUrl: "",
-      description: "The sacred pheras around the holy fire, as Vibha and Baliram take their seven vows." },
-    { title: "Reception",        date: "", time: "", venue: "[Venue]", address: "[Address]", image: "", mapsUrl: "",
-      description: "Dinner, toasts and dancing to welcome the newlyweds into their new life together." }
+    { title: "Tilak Ceremony",                date: "2027-02-22", time: "", venue: "[Venue]", address: "[Address]", image: "", mapsUrl: "",
+      description: "The bride's family visits the groom to apply the sacred tilak and bless him for the journey ahead." },
+    { title: "Mati Mangala Ceremony",         date: "2027-02-22", time: "", venue: "[Venue]", address: "[Address]", image: "", mapsUrl: "",
+      description: "Women of the family gather sacred earth with songs and prayers for an auspicious start." },
+    { title: "Mandap Puja",                   date: "2027-02-22", time: "", venue: "[Venue]", address: "[Address]", image: "", mapsUrl: "",
+      description: "Prayers are offered to bless the wedding mandap where the sacred vows will take place." },
+    { title: "Wedding & Baraat Arrival",      date: "2027-02-22", time: "20:00", venue: "[Venue]", address: "[Address]", image: "", mapsUrl: "",
+      description: "The baraat arrives with music and dance, followed by the sacred pheras as Vibha and Baliram take their seven vows." },
+    { title: "Wedding Feast & Baraat Welcome", date: "2027-02-22", time: "", venue: "[Venue]", address: "[Address]", image: "", mapsUrl: "",
+      description: "A warm welcome for the baraat with a festive dinner shared by both families." },
+    { title: "Bride's Farewell (Vidaai)",     date: "2027-02-22", time: "", venue: "[Venue]", address: "[Address]", image: "", mapsUrl: "",
+      description: "An emotional farewell as the bride leaves her parents' home with love and blessings." }
   ],
 
   /* Gallery: replace src with real photo URLs. ratio is only used for the placeholder shape. */
@@ -1383,7 +1385,7 @@ const CONFIG = {
   setImg($("#groomImg"), CONFIG.images.groom, CONFIG.groom, 500, 500);
 
   /* ---------- Events ---------- */
-  const icons = ["fa-sun", "fa-hand-sparkles", "fa-music", "fa-fire", "fa-champagne-glasses"];
+  const icons = ["fa-sun", "fa-seedling", "fa-om", "fa-fire", "fa-utensils", "fa-heart"];
   const evGrid = $("#eventsGrid");
   CONFIG.events.forEach((e, i) => {
     const link = mapsLink(e.mapsUrl, isPlaceholder(e.address) ? "" : `${e.venue}, ${e.address}`);
