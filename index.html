@@ -7,7 +7,7 @@
 
 <!-- ========== SEO & SOCIAL SHARING ========== -->
 <title>Vibha &amp; Baliram · Wedding Invitation</title>
-<meta name="description" content="Together with our families, Vibha &amp; Baliram invite you to celebrate their wedding. Events, venue, gallery and RSVP.">
+<meta name="description" content="Together with our families, Vibha &amp; Baliram invite you to celebrate their wedding. Explore the event details, venue and photo gallery.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Vibha &amp; Baliram · We're Getting Married">
 <meta property="og:description" content="You are warmly invited to celebrate the wedding of Vibha &amp; Baliram.">
@@ -449,8 +449,6 @@ section{position:relative;padding:var(--sec) 0}
    14. RSVP
    ========================================================= */
 .rsvp-box{max-width:640px;margin:0 auto;background:var(--white);border:1px solid var(--champagne);border-radius:var(--radius);padding:clamp(22px,6vw,44px)}
-.notice{display:flex;gap:12px;background:rgba(232,220,200,.45);border-left:2px solid var(--gold);padding:12px 14px;border-radius:6px;font-size:.88em;color:var(--brown);margin-bottom:22px}
-.notice i{color:var(--gold);margin-top:5px}
 .form-row{display:grid;gap:16px;grid-template-columns:1fr;margin-bottom:16px}
 @media (min-width:560px){.form-row.two{grid-template-columns:1fr 1fr}}
 .field label,.field legend{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-bottom:7px}
@@ -462,14 +460,17 @@ section{position:relative;padding:var(--sec) 0}
 .field textarea{min-height:100px;resize:vertical}
 .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(197,164,109,.18)}
 fieldset.field{border:0}
-.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.choice label{margin:0;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:1px solid var(--champagne);border-radius:10px;background:var(--ivory);cursor:pointer;text-transform:none;letter-spacing:0;font-size:15px;font-weight:400;color:var(--dark);transition:all .3s;text-align:center;padding:6px}
+.choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}
+.choice label{box-sizing:border-box;width:100%;margin:0;display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;height:100%;border:1px solid var(--champagne);border-radius:10px;background:var(--ivory);cursor:pointer;text-transform:none;letter-spacing:0;font-size:14px;line-height:1.25;font-weight:400;color:var(--dark);transition:background .3s,border-color .3s,color .3s;text-align:center;padding:10px 8px;overflow-wrap:anywhere}
+.choice label span{display:block}
 .choice input{position:absolute;opacity:0;pointer-events:none}
 .choice input:checked+label{border-color:var(--gold);background:var(--brown);color:var(--ivory)}
 .choice input:focus-visible+label{outline:2px solid var(--gold);outline-offset:2px}
 .form-status{margin-top:16px;font-size:.92em;border-radius:8px;padding:0;color:var(--brown)}
 .form-status:not(:empty){padding:12px 14px;background:rgba(232,220,200,.45)}
 .form-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.form-actions #rsvpSubmit{width:100%;justify-content:center}
+@media (max-width:420px){.choice{gap:8px}.choice label{font-size:13px;padding:9px 6px}}
 .err{color:#9b3d2e;font-size:12px;margin-top:5px;min-height:0}
 
 /* =========================================================
@@ -763,7 +764,7 @@ input,select,textarea{font-size:16px!important}  /* stops focus-zoom on Android/
         <li><a href="#events">Events</a></li>
         <li><a href="#gallery">Gallery</a></li>
         <li><a href="#venue">Venue</a></li>
-        <li><a href="#rsvp">RSVP</a></li>
+        <li><a href="#rsvp">Attendance</a></li>
       </ul>
     </nav>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mMenu"><span></span><span></span><span></span></button>
@@ -781,7 +782,7 @@ input,select,textarea{font-size:16px!important}  /* stops focus-zoom on Android/
       <li><a href="#events" tabindex="-1"><small>03</small>Events</a></li>
       <li><a href="#gallery" tabindex="-1"><small>04</small>Gallery</a></li>
       <li><a href="#venue" tabindex="-1"><small>05</small>Venue</a></li>
-      <li><a href="#rsvp" tabindex="-1"><small>06</small>RSVP</a></li>
+      <li><a href="#rsvp" tabindex="-1"><small>06</small>Attendance</a></li>
     </ul>
   </nav>
   <div class="mm-foot"><p class="script"><span data-bind="bride">Vibha</span> &amp; <span data-bind="groom">Baliram</span></p><p data-bind="dateLong">[Wedding Date]</p></div>
@@ -850,17 +851,6 @@ input,select,textarea{font-size:16px!important}  /* stops focus-zoom on Android/
   <!-- ======================================================
        D. OUR STORY
        ====================================================== -->
-  <section id="story" aria-labelledby="storyTitle">
-    <div class="container">
-      <div class="sec-head reveal">
-        <span class="script">our</span>
-        <h2 id="storyTitle"><span class="mask"><span>Love Story</span></span></h2>
-        <div class="divider" aria-hidden="true"><span class="ln"></span><svg><use href="#flower"/></svg><span class="ln"></span></div>
-      </div>
-      <div class="timeline" id="timeline"><span class="progress" id="tlProgress" aria-hidden="true"></span></div>
-    </div>
-  </section>
-
   <!-- ======================================================
        E. COUNTDOWN
        ====================================================== -->
@@ -973,36 +963,43 @@ input,select,textarea{font-size:16px!important}  /* stops focus-zoom on Android/
   <section id="rsvp" aria-labelledby="rsvpTitle">
     <div class="container">
       <div class="sec-head reveal">
-        <span class="script">kindly</span>
-        <h2 id="rsvpTitle"><span class="mask"><span>RSVP</span></span></h2>
+        <span class="script">please</span>
+        <h2 id="rsvpTitle"><span class="mask"><span>Wedding Attendance</span></span></h2>
         <p data-bind="rsvpBy"></p>
       </div>
       <div class="rsvp-box reveal d1">
-        <div class="notice" id="rsvpNotice"><i class="fa-solid fa-circle-info"></i><span></span></div>
         <form id="rsvpForm" novalidate>
-          <div class="form-row">
-            <div class="field"><label for="gName">Guest Name *</label><input id="gName" name="name" autocomplete="name" required placeholder="Your full name"><p class="err" id="errName"></p></div>
-          </div>
+          <div class="form-row"><div class="field">
+            <label for="gName">Full Name *</label>
+            <input id="gName" name="name" autocomplete="name" required placeholder="Enter your full name">
+            <p class="err" id="errName"></p>
+          </div></div>
           <div class="form-row two">
-            <div class="field"><label for="gPhone">Phone (optional)</label><input id="gPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91 ..."></div>
-            <div class="field"><label for="gCount">Number of Guests</label>
-              <select id="gCount" name="guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select>
+            <div class="field">
+              <label for="gPhone">Mobile Number (optional)</label>
+              <input id="gPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="10-digit mobile number">
+              <p class="err" id="errPhone"></p>
+            </div>
+            <div class="field">
+              <label for="gEmail">Email Address (optional)</label>
+              <input id="gEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Enter your email">
+              <p class="err" id="errEmail"></p>
             </div>
           </div>
+          <div class="form-row"><div class="field">
+            <label for="gCount">Number of Guests</label>
+            <select id="gCount" name="guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select>
+          </div></div>
           <fieldset class="field form-row">
-            <legend>Will you attend? *</legend>
+            <legend>Will you be attending? *</legend>
             <div class="choice">
-              <input type="radio" id="attYes" name="attending" value="Attending" checked><label for="attYes"><i class="fa-regular fa-face-smile"></i> Joyfully Accept</label>
-              <input type="radio" id="attNo" name="attending" value="Not Attending"><label for="attNo"><i class="fa-regular fa-envelope"></i> Regretfully Decline</label>
+              <input type="radio" id="attYes" name="attending" value="Attending" checked>
+              <label for="attYes"><i class="fa-regular fa-face-smile" aria-hidden="true"></i><span>Joyfully Accept</span></label>
+              <input type="radio" id="attNo" name="attending" value="Not Attending">
+              <label for="attNo"><i class="fa-regular fa-envelope" aria-hidden="true"></i><span>Regretfully Decline</span></label>
             </div>
           </fieldset>
-          <div class="form-row">
-            <div class="field"><label for="gMsg">Message (optional)</label><textarea id="gMsg" name="message" placeholder="Your wishes for the couple"></textarea></div>
-          </div>
-          <div class="form-actions">
-            <button type="submit" class="btn solid" id="rsvpSubmit"><i class="fa-regular fa-paper-plane"></i> Submit RSVP</button>
-            <button type="button" class="btn" id="rsvpWa"><i class="fa-brands fa-whatsapp"></i> Send via WhatsApp</button>
-          </div>
+          <div class="form-actions"><button type="submit" class="btn solid" id="rsvpSubmit"><i class="fa-regular fa-paper-plane"></i> Submit Response</button></div>
           <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -1039,7 +1036,6 @@ input,select,textarea{font-size:16px!important}  /* stops focus-zoom on Android/
 <!-- Floating actions -->
 <div class="fab-stack hidden" id="fabs">
   <button class="fab" id="musicBtn" aria-label="Play music" aria-pressed="false" hidden><i class="fa-solid fa-music"></i></button>
-  <button class="fab wa" id="shareBtn" aria-label="Share invitation on WhatsApp"><i class="fa-brands fa-whatsapp"></i></button>
   <button class="fab" id="toTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
 </div>
 
@@ -1101,7 +1097,7 @@ const CONFIG = {
 
   blessingLine: "|| Shree Ganeshaya Namah ||",
   inviteMessage: "request the honour of your presence with family at the auspicious wedding ceremony of their beloved children",
-  rsvpBy: "Kindly let us know by [RSVP date] whether you can join us.",
+  rsvpBy: "Please let us know if you can join us in celebrating this special occasion.",
 
   /* RSVP storage: paste a Google Apps Script Web App URL (or any endpoint
      accepting POST form data). Empty = form explains it is not connected. */
@@ -1114,14 +1110,6 @@ const CONFIG = {
     bride: "",                // square
     groom: ""                 // square
   },
-
-  story: [
-    { date: "[Year]", title: "The First Hello", text: "[Where and how you first met.]" },
-    { date: "[Year]", title: "Becoming Friends", text: "[The conversations and moments that brought you closer.]" },
-    { date: "[Year]", title: "The Proposal", text: "[How the question was asked, and the answer given.]" },
-    { date: "[Year]", title: "Roka & Engagement", text: "[When the families came together.]" },
-    { date: "22 February 2027", title: "Forever Begins", text: "Surrounded by everyone we love, we begin our life together." }
-  ],
 
   /* Events: image "" = placeholder. mapsUrl optional (built from address). */
   events: [
@@ -1161,9 +1149,6 @@ const CONFIG = {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- Block pinch / double-tap zoom (viewport meta covers Android) ---------- */
-  document.addEventListener("gesturestart", (e) => e.preventDefault(), { passive: false });
-  document.addEventListener("touchmove", (e) => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
-
   /* ---------- Helpers ---------- */
   const isPlaceholder = (s) => !s || /^\s*\[.*\]\s*$/.test(String(s));
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -1237,17 +1222,6 @@ const CONFIG = {
   setImg($("#heroImg"), CONFIG.images.hero, `${CONFIG.bride} & ${CONFIG.groom}`, 600, 800);
   setImg($("#brideImg"), CONFIG.images.bride, CONFIG.bride, 500, 500);
   setImg($("#groomImg"), CONFIG.images.groom, CONFIG.groom, 500, 500);
-
-  /* ---------- Story timeline ---------- */
-  const tl = $("#timeline");
-  CONFIG.story.forEach((s, i) => {
-    const el = document.createElement("div");
-    el.className = "t-item reveal" + (i % 2 ? " right" : "");
-    el.innerHTML = `<span class="t-dot" aria-hidden="true"></span>
-      <div class="t-card"><span class="t-date">${esc(s.date === "[Wedding Date]" ? dateLong : s.date)}</span>
-      <h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`;
-    tl.appendChild(el);
-  });
 
   /* ---------- Events ---------- */
   const icons = ["fa-sun", "fa-hand-sparkles", "fa-music", "fa-fire", "fa-champagne-glasses"];
@@ -1379,7 +1353,7 @@ const CONFIG = {
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menuOpen) { setMenu(false); burger.focus(); } });
   window.addEventListener("resize", () => { if (menuOpen && window.innerWidth > 860) setMenu(false); });
 
-  const navMap = { home: "home", couple: "couple", story: "couple", countdown: "couple", events: "events", invitation: "events", gallery: "gallery", venue: "venue", rsvp: "rsvp", contact: "rsvp" };
+  const navMap = { home: "home", couple: "couple", countdown: "couple", events: "events", invitation: "events", gallery: "gallery", venue: "venue", rsvp: "rsvp", contact: "rsvp" };
   const secObs = new IntersectionObserver((entries) => {
     entries.forEach((en) => {
       if (!en.isIntersecting) return;
@@ -1401,16 +1375,13 @@ const CONFIG = {
   if (opener.classList.contains("gone")) startReveals();
 
   /* ---------- Scroll-driven effects (single rAF loop) ---------- */
-  const heroBg = $("#heroBg"), toTop = $("#toTop"), tlProg = $("#tlProgress");
+  const heroBg = $("#heroBg"), toTop = $("#toTop");
   let ticking = false;
   function onScroll() {
     const y = window.scrollY;
     nav.classList.toggle("scrolled", y > 30);
     toTop.classList.toggle("show", y > window.innerHeight * 0.8);
     if (!reduceMotion && y < window.innerHeight * 1.2) heroBg.style.transform = `translate3d(0,${y * 0.3}px,0)`;
-    const r = tl.getBoundingClientRect();
-    const pct = Math.min(1, Math.max(0, (window.innerHeight * 0.6 - r.top) / r.height));
-    tlProg.style.height = pct * 100 + "%";
     ticking = false;
   }
   window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
@@ -1471,7 +1442,6 @@ const CONFIG = {
       (weddingDT ? ` on ${dateLong}` : "") + ". " + (url ? "View the invitation: " + url : "");
     window.open("https://wa.me/?text=" + encodeURIComponent(text.trim()), "_blank", "noopener");
   }
-  $("#shareBtn").addEventListener("click", shareInvite);
   $("#shareBtn2").addEventListener("click", shareInvite);
 
   /* ---------- Background music (never autoplays) ---------- */
@@ -1493,18 +1463,21 @@ const CONFIG = {
 
   /* ---------- RSVP (honest: no fake success) ---------- */
   const form = $("#rsvpForm"), status = $("#formStatus");
-  $("#rsvpNotice span").textContent = CONFIG.rsvpEndpoint
-    ? "Your response goes straight to the couple's RSVP sheet."
-    : "Online RSVP storage isn't connected yet (needs a backend or Google Sheets). Please use “Send via WhatsApp” to reply to the family directly.";
   const rsvpData = () => ({
-    name: $("#gName").value.trim(), phone: $("#gPhone").value.trim(), guests: $("#gCount").value,
-    attending: (form.querySelector("input[name=attending]:checked") || {}).value || "", message: $("#gMsg").value.trim()
+    name: $("#gName").value.trim(), phone: $("#gPhone").value.trim(),
+    email: $("#gEmail").value.trim(), guests: $("#gCount").value,
+    attending: (form.querySelector("input[name=attending]:checked") || {}).value || ""
   });
   function validate() {
-    const ok = !!$("#gName").value.trim();
-    $("#errName").textContent = ok ? "" : "Please enter your name.";
-    if (!ok) $("#gName").focus();
-    return ok;
+    const nameOk = !!$("#gName").value.trim();
+    const phone = $("#gPhone").value.trim(), email = $("#gEmail").value.trim();
+    const phoneOk = !phone || /^[6-9]\d{9}$/.test(phone);
+    const emailOk = !email || $("#gEmail").checkValidity();
+    $("#errName").textContent = nameOk ? "" : "Please enter your full name.";
+    $("#errPhone").textContent = phoneOk ? "" : "Enter a valid 10-digit Indian mobile number.";
+    $("#errEmail").textContent = emailOk ? "" : "Enter a valid email address.";
+    if (!nameOk) $("#gName").focus(); else if (!phoneOk) $("#gPhone").focus(); else if (!emailOk) $("#gEmail").focus();
+    return nameOk && phoneOk && emailOk;
   }
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -1513,7 +1486,7 @@ const CONFIG = {
       status.textContent = "Your RSVP was not saved: online storage isn't set up yet. Tap “Send via WhatsApp” to send it to the family.";
       return;
     }
-    const btn = $("#rsvpSubmit"); btn.setAttribute("aria-disabled", "true"); status.textContent = "Sending…";
+    const btn = $("#rsvpSubmit"); btn.disabled = true; status.textContent = "Sending…";
     try {
       const fd = new FormData(); Object.entries(rsvpData()).forEach(([k, v]) => fd.append(k, v));
       const res = await fetch(CONFIG.rsvpEndpoint, { method: "POST", body: fd });
@@ -1522,16 +1495,7 @@ const CONFIG = {
       form.reset();
     } catch (err) {
       status.textContent = "Sorry, we couldn't send your RSVP. Please try “Send via WhatsApp” instead.";
-    } finally { btn.removeAttribute("aria-disabled"); }
-  });
-  $("#rsvpWa").addEventListener("click", () => {
-    if (!validate()) return;
-    const d = rsvpData();
-    const msg = `RSVP for ${CONFIG.bride} & ${CONFIG.groom}'s wedding\nName: ${d.name}\nResponse: ${d.attending}\nGuests: ${d.guests}` +
-      (d.phone ? `\nPhone: ${d.phone}` : "") + (d.message ? `\nMessage: ${d.message}` : "");
-    const num = digits(CONFIG.whatsappNumber);
-    window.open(`https://wa.me/${num}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
-    status.textContent = "WhatsApp opened with your RSVP. Please press send there to deliver it.";
+    } finally { btn.disabled = false; }
   });
 
   /* ---------- Lightbox: buttons, keyboard, swipe ---------- */
