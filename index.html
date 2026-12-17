@@ -472,6 +472,75 @@ fieldset.field{border:0}
 .form-actions #rsvpSubmit{width:100%;justify-content:center}
 @media (max-width:420px){.choice{gap:8px}.choice label{font-size:13px;padding:9px 6px}}
 .err{color:#9b3d2e;font-size:12px;margin-top:5px;min-height:0}
+/* RSVP step flow */
+.att-step{margin-bottom:0}
+.att-q{text-align:center;font-size:12px!important;letter-spacing:.24em!important;margin-bottom:14px!important}
+.choice label{min-height:60px;font-size:15px;transition:background .3s,border-color .3s,color .3s,transform .25s var(--ease),box-shadow .3s}
+.choice label:active{transform:scale(.97)}
+.choice input:checked+label{box-shadow:0 8px 22px -12px rgba(107,81,67,.6)}
+.rsvp-reveal{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .6s var(--ease),opacity .5s var(--ease),margin .6s var(--ease);margin-top:0;pointer-events:none}
+.rsvp-reveal.open{grid-template-rows:1fr;opacity:1;margin-top:26px;pointer-events:auto}
+.rsvp-reveal-in{overflow:hidden;min-height:0}
+.rsvp-reveal.open .rsvp-reveal-in{padding-top:22px;border-top:1px dashed var(--line)}
+.rsvp-reveal .form-row{opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.rsvp-reveal.open .form-row,.rsvp-reveal.open .form-actions{opacity:1;transform:none}
+.rsvp-reveal.open .form-row:nth-child(1){transition-delay:.12s}
+.rsvp-reveal.open .form-row:nth-child(2){transition-delay:.2s}
+.rsvp-reveal.open .form-row:nth-child(3){transition-delay:.28s}
+.rsvp-reveal .form-actions{opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease) .36s,transform .5s var(--ease) .36s}
+.decline-msg{text-align:center;padding:26px 10px 6px;animation:fadeUp .6s var(--ease) both}
+.decline-msg i{font-size:28px;color:var(--gold);margin-bottom:10px}
+.decline-msg h3{font-family:var(--f-head);font-weight:500;font-size:clamp(24px,6vw,30px);color:var(--brown);line-height:1.2}
+.decline-msg p{color:var(--muted);margin-top:6px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* Guest count picker */
+.guest-pick{display:flex;justify-content:space-between;gap:8px}
+.guest-pick input{position:absolute;opacity:0;pointer-events:none}
+.guest-pick label{flex:1 1 0;max-width:56px;aspect-ratio:1;display:grid;place-items:center;margin:0!important;border-radius:50%;
+  border:1px solid var(--champagne);background:var(--ivory);cursor:pointer;
+  font-family:var(--f-head)!important;font-size:21px!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important;color:var(--dark)!important;
+  transition:background .3s,color .3s,border-color .3s,transform .3s var(--ease),box-shadow .3s}
+.guest-pick label:hover{border-color:var(--gold)}
+.guest-pick input:checked+label{background:var(--brown);border-color:var(--brown);color:var(--ivory)!important;box-shadow:0 0 0 3px var(--ivory),0 0 0 4px var(--gold),0 8px 18px -10px rgba(107,81,67,.7);animation:pop .4s var(--ease)}
+.guest-pick input:focus-visible+label{outline:2px solid var(--gold);outline-offset:3px}
+@keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+
+/* Submit button */
+.form-actions{display:block!important;margin-top:10px}
+.submit-btn{position:relative;display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;border:0;border-radius:40px;overflow:hidden;isolation:isolate;cursor:pointer;
+  background:var(--brown);color:var(--ivory);font-family:var(--f-body);font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+  box-shadow:0 12px 26px -14px rgba(107,81,67,.75);transition:transform .3s var(--ease),box-shadow .4s,background .5s}
+.submit-btn:hover{box-shadow:0 16px 30px -14px rgba(107,81,67,.85)}
+.submit-btn:active{transform:scale(.97)}
+.submit-btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;z-index:1;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.sb-fill{position:absolute;inset:0;z-index:0;background:var(--dark);transform:scaleX(0);transform-origin:left;transition:transform 1.4s cubic-bezier(.4,0,.2,1)}
+.sb-label{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;gap:10px;transition:opacity .35s,transform .45s var(--ease)}
+.sb-load,.sb-done{opacity:0;transform:translateY(18px)}
+.submit-btn.loading .sb-idle,.submit-btn.done .sb-idle{opacity:0;transform:translateY(-18px)}
+.submit-btn.loading .sb-load{opacity:1;transform:none}
+.submit-btn.loading .sb-fill{transform:scaleX(.9)}
+.submit-btn.done .sb-fill{transform:scaleX(1);background:var(--gold);transition-duration:.4s}
+.submit-btn.done .sb-done{opacity:1;transform:none}
+.submit-btn.loading,.submit-btn.done{pointer-events:none}
+.submit-btn.loading::after,.submit-btn.done::after{display:none}
+.submit-btn.done{animation:pop .5s var(--ease)}
+.sb-dots{display:inline-flex;gap:5px}
+.sb-dots i{width:6px;height:6px;border-radius:50%;background:var(--ivory);animation:dot 1s infinite ease-in-out}
+.sb-dots i:nth-child(2){animation-delay:.15s}.sb-dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,80%,100%{transform:scale(.5);opacity:.4}40%{transform:scale(1);opacity:1}}
+.sb-check{width:26px;height:26px;border-radius:50%;background:var(--ivory);display:grid;place-items:center}
+.sb-check svg{width:16px;height:16px;fill:none;stroke:var(--brown);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24}
+.submit-btn.done .sb-check svg{animation:draw .5s .25s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.submit-btn.shake{animation:shake .45s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.sparkle{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--gold);pointer-events:none;z-index:3;animation:spark .9s var(--ease) forwards}
+@keyframes spark{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3)}}
+.form-actions{position:relative}
+@media (max-width:420px){.guest-pick{gap:6px}.guest-pick label{font-size:19px!important}.submit-btn{font-size:12px;letter-spacing:.16em;min-height:54px}}
+
 
 /* =========================================================
    15. CONTACT
@@ -609,7 +678,6 @@ input,select,textarea{font-size:16px!important}  /* stops focus-zoom on Android/
   .choice{gap:8px}
   .choice label{min-height:44px;font-size:13.5px;gap:6px;padding:4px 6px}
   .form-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .form-actions .btn{padding:10px 6px;letter-spacing:.06em;font-size:10.5px}
 
   /* Contact */
   .contact-grid{gap:12px}
@@ -969,38 +1037,63 @@ input,select,textarea{font-size:16px!important}  /* stops focus-zoom on Android/
       </div>
       <div class="rsvp-box reveal d1">
         <form id="rsvpForm" novalidate>
-          <div class="form-row"><div class="field">
-            <label for="gName">Full Name *</label>
-            <input id="gName" name="name" autocomplete="name" required placeholder="Enter your full name">
-            <p class="err" id="errName"></p>
-          </div></div>
-          <div class="form-row two">
-            <div class="field">
-              <label for="gPhone">Mobile Number (optional)</label>
-              <input id="gPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="10-digit mobile number">
-              <p class="err" id="errPhone"></p>
-            </div>
-            <div class="field">
-              <label for="gEmail">Email Address (optional)</label>
-              <input id="gEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Enter your email">
-              <p class="err" id="errEmail"></p>
-            </div>
-          </div>
-          <div class="form-row"><div class="field">
-            <label for="gCount">Number of Guests</label>
-            <select id="gCount" name="guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select>
-          </div></div>
-          <fieldset class="field form-row">
-            <legend>Will you be attending? *</legend>
+          <fieldset class="field form-row att-step">
+            <legend class="att-q">Will you be attending? *</legend>
             <div class="choice">
-              <input type="radio" id="attYes" name="attending" value="Attending" checked>
+              <input type="radio" id="attYes" name="attending" value="Attending">
               <label for="attYes"><i class="fa-regular fa-face-smile" aria-hidden="true"></i><span>Joyfully Accept</span></label>
               <input type="radio" id="attNo" name="attending" value="Not Attending">
               <label for="attNo"><i class="fa-regular fa-envelope" aria-hidden="true"></i><span>Regretfully Decline</span></label>
             </div>
           </fieldset>
-          <div class="form-actions"><button type="submit" class="btn solid" id="rsvpSubmit"><i class="fa-regular fa-paper-plane"></i> Submit Response</button></div>
-          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+
+          <div class="decline-msg" id="declineMsg" aria-hidden="true" hidden>
+            <i class="fa-regular fa-heart" aria-hidden="true"></i>
+            <h3>We'll miss you!</h3>
+            <p>Thank you for letting us know. Your love and blessings mean the world to us.</p>
+          </div>
+
+          <div class="rsvp-reveal" id="rsvpFields" aria-hidden="true">
+            <div class="rsvp-reveal-in">
+              <div class="form-row"><div class="field">
+                <label for="gName">Full Name *</label>
+                <input id="gName" name="name" autocomplete="name" required placeholder="Enter your full name">
+                <p class="err" id="errName"></p>
+              </div></div>
+              <div class="form-row two">
+                <div class="field">
+                  <label for="gPhone">Mobile Number (optional)</label>
+                  <input id="gPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="10-digit mobile">
+                  <p class="err" id="errPhone"></p>
+                </div>
+                <div class="field">
+                  <label for="gEmail">Email Address (optional)</label>
+                  <input id="gEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Enter your email">
+                  <p class="err" id="errEmail"></p>
+                </div>
+              </div>
+              <fieldset class="field form-row">
+                <legend>Number of Guests</legend>
+                <div class="guest-pick" role="radiogroup" aria-label="Number of guests">
+                  <input type="radio" id="gc1" name="guests" value="1" checked><label for="gc1">1</label>
+                  <input type="radio" id="gc2" name="guests" value="2"><label for="gc2">2</label>
+                  <input type="radio" id="gc3" name="guests" value="3"><label for="gc3">3</label>
+                  <input type="radio" id="gc4" name="guests" value="4"><label for="gc4">4</label>
+                  <input type="radio" id="gc5" name="guests" value="5"><label for="gc5">5</label>
+                  <input type="radio" id="gc6" name="guests" value="6+"><label for="gc6">6+</label>
+                </div>
+              </fieldset>
+              <div class="form-actions">
+                <button type="submit" class="submit-btn" id="rsvpSubmit">
+                  <span class="sb-fill" aria-hidden="true"></span>
+                  <span class="sb-label sb-idle"><i class="fa-regular fa-paper-plane"></i> Submit Response</span>
+                  <span class="sb-label sb-load" aria-hidden="true"><span class="sb-dots"><i></i><i></i><i></i></span> Sending</span>
+                  <span class="sb-label sb-done" aria-hidden="true"><span class="sb-check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span> Response Sent</span>
+                </button>
+              </div>
+              <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+            </div>
+          </div>
         </form>
       </div>
     </div>
@@ -1465,7 +1558,7 @@ const CONFIG = {
   const form = $("#rsvpForm"), status = $("#formStatus");
   const rsvpData = () => ({
     name: $("#gName").value.trim(), phone: $("#gPhone").value.trim(),
-    email: $("#gEmail").value.trim(), guests: $("#gCount").value,
+    email: $("#gEmail").value.trim(), guests: (form.querySelector("input[name=guests]:checked") || {}).value || "1",
     attending: (form.querySelector("input[name=attending]:checked") || {}).value || ""
   });
   function validate() {
@@ -1479,23 +1572,63 @@ const CONFIG = {
     if (!nameOk) $("#gName").focus(); else if (!phoneOk) $("#gPhone").focus(); else if (!emailOk) $("#gEmail").focus();
     return nameOk && phoneOk && emailOk;
   }
+  /* Step 1: attending? -> reveal form only on Yes */
+  const fieldsBox = $("#rsvpFields"), declineMsg = $("#declineMsg"), sBtn = $("#rsvpSubmit");
+  form.querySelectorAll("input[name=attending]").forEach(r => r.addEventListener("change", () => {
+    const yes = $("#attYes").checked;
+    fieldsBox.classList.toggle("open", yes);
+    fieldsBox.setAttribute("aria-hidden", yes ? "false" : "true");
+    fieldsBox.querySelectorAll("input,button").forEach(el => el.tabIndex = yes ? 0 : -1);
+    declineMsg.hidden = yes; declineMsg.setAttribute("aria-hidden", yes ? "true" : "false");
+    if (yes) setTimeout(() => { if (window.innerWidth < 860) fieldsBox.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 350);
+  }));
+  fieldsBox.querySelectorAll("input,button").forEach(el => el.tabIndex = -1);
+
+  function sparkles() {
+    const wrap = sBtn.parentElement, w = sBtn.offsetWidth, h = sBtn.offsetHeight;
+    for (let i = 0; i < 18; i++) {
+      const d = document.createElement("span"); d.className = "sparkle";
+      const a = Math.random() * Math.PI * 2, r = 50 + Math.random() * 70;
+      d.style.left = (w / 2) + "px"; d.style.top = (h / 2) + "px";
+      d.style.setProperty("--dx", Math.cos(a) * r + "px"); d.style.setProperty("--dy", Math.sin(a) * r * .6 + "px");
+      if (i % 3 === 0) d.style.background = "var(--brown)";
+      wrap.appendChild(d); setTimeout(() => d.remove(), 950);
+    }
+  }
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  function resetBtn() { sBtn.classList.remove("loading", "done"); }
+
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    if (!validate()) return;
-    if (!CONFIG.rsvpEndpoint) {
-      status.textContent = "Your RSVP was not saved: online storage isn't set up yet. Tap “Send via WhatsApp” to send it to the family.";
-      return;
-    }
-    const btn = $("#rsvpSubmit"); btn.disabled = true; status.textContent = "Sending…";
+    if (!$("#attYes").checked) return;
+    if (!validate()) { sBtn.classList.remove("shake"); void sBtn.offsetWidth; sBtn.classList.add("shake"); return; }
+    const d = rsvpData();
+    status.textContent = ""; sBtn.classList.remove("shake"); sBtn.classList.add("loading");
+    const t0 = Date.now();
     try {
-      const fd = new FormData(); Object.entries(rsvpData()).forEach(([k, v]) => fd.append(k, v));
-      const res = await fetch(CONFIG.rsvpEndpoint, { method: "POST", body: fd });
-      if (!res.ok) throw new Error(res.status);
-      status.textContent = "Thank you! Your RSVP has been received.";
-      form.reset();
+      if (CONFIG.rsvpEndpoint) {
+        const fd = new FormData(); Object.entries(d).forEach(([k, v]) => fd.append(k, v));
+        const res = await fetch(CONFIG.rsvpEndpoint, { method: "POST", body: fd });
+        if (!res.ok) throw new Error(res.status);
+        await wait(Math.max(0, 1200 - (Date.now() - t0)));
+        sBtn.classList.remove("loading"); sBtn.classList.add("done"); sparkles();
+        status.textContent = "Thank you, " + d.name.split(" ")[0] + "! Your RSVP for " + d.guests + " guest" + (d.guests === "1" ? "" : "s") + " has been received.";
+      } else {
+        /* No storage set up: send the RSVP through WhatsApp instead */
+        const msg = "Wedding RSVP – Vibha & Baliram\nName: " + d.name + "\nAttending: Yes\nGuests: " + d.guests +
+          (d.phone ? "\nMobile: " + d.phone : "") + (d.email ? "\nEmail: " + d.email : "");
+        const num = String(CONFIG.whatsappNumber || "").replace(/\D/g, "");
+        await wait(1000);
+        sBtn.classList.remove("loading"); sBtn.classList.add("done"); sparkles();
+        status.textContent = "WhatsApp is opening with your RSVP. Tap send there to deliver it to the family.";
+        await wait(700);
+        window.open((num ? "https://wa.me/" + num : "https://wa.me/") + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+      }
+      setTimeout(resetBtn, 4500);
     } catch (err) {
-      status.textContent = "Sorry, we couldn't send your RSVP. Please try “Send via WhatsApp” instead.";
-    } finally { btn.disabled = false; }
+      resetBtn();
+      status.textContent = "Sorry, we couldn't send your RSVP. Please check your connection and try again.";
+    }
   });
 
   /* ---------- Lightbox: buttons, keyboard, swipe ---------- */
