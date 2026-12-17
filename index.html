@@ -1217,6 +1217,7 @@ input,select,textarea{font-size:16px!important}  /* stops focus-zoom on Android/
       </article>
       </div>
       <div class="invite-actions reveal">
+        <a class="btn" id="acceptInviteBtn" href="#rsvp"><i class="fa-regular fa-envelope-open"></i> <span>Accept Invitation</span></a>
         <button class="btn solid" id="downloadCardBtn"><i class="fa-solid fa-download"></i> <span>Download Card</span></button>
       </div>
     </div>
@@ -1459,7 +1460,7 @@ const CONFIG = {
     darshanTitle: "दर्शनाभिलाषी",
     darshanNames: "[बच्चों के नाम]",
     vineetTitle: "विनीत",
-    vineetLines: ["सुरेश कुमार वैश्य - कमला देवी वैश्य (पिताजी-माँ)", "जोबगढ़, जिला - सिंगरौली (म.प्र.)", "मो. 6260030365"],
+    vineetLines: ["सुरेश कुमार वैश्य - कमला देवी वैश्य (पिताजी-माँ)", "ग्राम- जोबगढ़, जिला - सिंगरौली (म.प्र.)", "मो. 6260030365"],
     welcomeTitle: "स्वागतकांक्षी",
     welcomeLines: ["[परिजन का नाम] ([रिश्ता])", "[परिजन का नाम] ([रिश्ता])", "[परिजन का नाम] ([रिश्ता])", "[परिजन का नाम] ([रिश्ता])", "[परिजन का नाम] ([रिश्ता])"]
   },
@@ -2005,6 +2006,18 @@ const CONFIG = {
       (e.date || []).forEach((t, i) => box.appendChild(mk("div", t, i ? "d2 d" : "d")));
       ev.appendChild(box);
     }); }
+  })();
+
+  /* ---------- Accept Invitation: jump to RSVP and pick "Joyfully Accept" ---------- */
+  (() => {
+    const b = $("#acceptInviteBtn"), yes = $("#attYes"); if (!b || !yes) return;
+    b.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (!yes.checked) yes.click();
+      const target = yes.closest(".choice") || $("#rsvp");
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => { try { yes.focus({ preventScroll: true }); } catch (_) {} }, 700);
+    });
   })();
 
   /* ---------- Keep the A4 card scaled to its box ---------- */
