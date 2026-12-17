@@ -366,6 +366,53 @@ section{position:relative;padding:var(--sec) 0}
 @media (min-width:1000px){.events-grid{grid-template-columns:repeat(6,1fr)}.ev{grid-column:span 2}}
 @media (min-width:640px) and (max-width:999px){.ev:last-child:nth-child(odd){grid-column:1/-1;max-width:calc(50% - 11px);justify-self:center;width:100%}}
 
+/* --- Wedding-day journey (timeline) --- */
+.journey{list-style:none;display:grid;grid-template-columns:1fr;gap:0;position:relative;max-width:980px;margin:0 auto clamp(40px,8vw,70px)}
+.jr-step{position:relative;display:grid;grid-template-columns:54px 1fr;gap:14px;padding-bottom:26px}
+.jr-step:last-child{padding-bottom:0}
+.jr-step::before{content:"";position:absolute;left:26px;top:54px;bottom:0;width:1px;background:linear-gradient(var(--gold),var(--gold-soft))}
+.jr-step:last-child::before{display:none}
+.jr-dot{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--white);border:1px solid var(--gold);color:var(--gold);font-size:19px;position:relative;z-index:1;box-shadow:0 0 0 6px var(--ivory)}
+.jr-step.hotel .jr-dot{background:var(--brown);border-color:var(--brown);color:var(--ivory)}
+.jr-body{padding-top:4px}
+.jr-time{font-family:var(--f-edit);font-style:italic;color:var(--gold);font-size:15px}
+.jr-body h3{font-family:var(--f-head);font-weight:500;font-size:clamp(22px,5.6vw,27px);line-height:1.15;margin:2px 0 4px}
+.jr-body p{color:var(--muted);font-size:.92em;margin:0}
+.jr-place{display:flex;gap:8px;align-items:flex-start;margin-top:6px;font-size:.9em}
+.jr-place i{color:var(--gold);margin-top:4px;font-size:12px}
+.jr-place small{display:block;color:var(--muted)}
+.jr-body .btn{margin-top:10px}
+@media (min-width:860px){
+  .journey{grid-template-columns:repeat(3,1fr);gap:22px}
+  .jr-step{grid-template-columns:1fr;justify-items:center;text-align:center;padding-bottom:0}
+  .jr-step::before{left:calc(50% + 34px);right:calc(-50% - 22px + 34px);top:27px;bottom:auto;width:auto;height:1px;background:var(--gold)}
+  .jr-step:last-child::before{display:none}
+  .jr-place{justify-content:center;text-align:left}
+}
+/* --- Venue groups & labels --- */
+.ev-group+.ev-group,.ev-transfer+.ev-group{margin-top:clamp(30px,6vw,46px)}
+.ev-group-head{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.ev-group-head .ln{flex:1;height:1px;background:var(--line)}
+.venue-tag{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;border:1px solid var(--gold);color:var(--brown);background:var(--white);font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;white-space:nowrap}
+.venue-tag i{color:var(--gold);font-size:12px}
+.venue-tag.hotel{background:var(--brown);border-color:var(--brown);color:var(--ivory)}
+.venue-tag.hotel i{color:var(--gold)}
+.venue-tag.sm{padding:4px 10px;font-size:9.5px;letter-spacing:.16em;align-self:flex-start;margin-bottom:8px}
+.ev-group-name{font-family:var(--f-head);font-size:clamp(20px,5vw,24px);color:var(--dark);text-align:center;margin:-10px 0 18px}
+.ev-group-name small{display:block;font-family:var(--f-body);font-size:13px;color:var(--muted)}
+/* --- Departure banner --- */
+.ev-transfer{margin-top:clamp(30px,6vw,46px);position:relative;background:var(--white);border:1px solid var(--gold);border-radius:var(--radius);padding:clamp(20px,4vw,30px);display:grid;gap:16px;grid-template-columns:1fr;align-items:center;text-align:center}
+.ev-transfer::before{content:"";position:absolute;inset:6px;border:1px solid var(--gold-soft);border-radius:calc(var(--radius) - 4px);pointer-events:none}
+.ev-transfer .tr-icon{width:64px;height:64px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:var(--champagne);color:var(--brown);font-size:22px;gap:2px}
+.ev-transfer h3{font-family:var(--f-head);font-weight:500;font-size:clamp(24px,6.5vw,30px);line-height:1.15;margin:2px 0 6px}
+.ev-transfer .tr-route{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:8px 0 10px}
+.ev-transfer .tr-route .fa-arrow-right-long{color:var(--gold)}
+.ev-transfer .ev-meta{justify-content:center;margin:0 auto 10px;width:max-content;max-width:100%;text-align:left}
+.ev-transfer p.desc{color:var(--muted);font-size:.93em;max-width:560px;margin:0 auto}
+.ev-transfer .btn{margin-top:4px}
+@media (min-width:860px){.ev-transfer{grid-template-columns:90px 1fr auto;text-align:left}.ev-transfer .tr-route{justify-content:flex-start}.ev-transfer .ev-meta{margin-left:0}.ev-transfer p.desc{margin:0}}
+@media (max-width:600px){.venue-tag{font-size:10px;letter-spacing:.14em;padding:6px 11px}.jr-step{grid-template-columns:46px 1fr;gap:12px}.jr-dot{width:46px;height:46px;font-size:16px}.jr-step::before{left:22px;top:46px}}
+
 /* =========================================================
    11. INVITATION CARD
    ========================================================= */
@@ -1006,9 +1053,10 @@ input,select,textarea{font-size:16px!important}  /* stops focus-zoom on Android/
         <span class="script">celebrations</span>
         <h2 id="evTitle"><span class="mask"><span>Wedding Events</span></span></h2>
         <div class="divider" aria-hidden="true"><span class="ln"></span><svg><use href="#flower"/></svg><span class="ln"></span></div>
-        <p>Six special celebrations filled with traditions, joy and blessings. We would love for you to join us.</p>
+        <p data-bind="eventsIntro"></p>
       </div>
-      <div class="events-grid" id="eventsGrid"></div>
+      <ol class="journey" id="journey" aria-label="Wedding-day journey"></ol>
+      <div id="eventsGrid"></div>
     </div>
   </section>
 
@@ -1270,20 +1318,52 @@ const CONFIG = {
     groom: ""                 // square
   },
 
-  /* Events: image "" = placeholder. mapsUrl optional (built from address). */
+  /* Two venues for the wedding day. Hotel name & address come from `venue` above
+     (also used by the Venue section, invitation and calendar file); fill them there. */
+  venues: {
+    home: {
+      label: "Family Residence",
+      icon: "fa-house-chimney",
+      name: "[Family Residence Name]",
+      address: "[Family residence full address, City, State, PIN]",
+      mapsUrl: ""             // optional Google Maps link; built from address if empty
+    },
+    hotel: {
+      label: "Wedding Hotel",
+      icon: "fa-hotel"
+      // name, address, mapsUrl are taken from CONFIG.venue
+    }
+  },
+
+  eventsIntro: "One special day: traditional ceremonies at the family residence, followed by the wedding celebrations at the hotel. We would love for you to join us.",
+
+  /* Wedding-day timeline shown at the top of the Events section. */
+  journey: [
+    { title: "Home Ceremonies",     time: "",      venue: "home",  icon: "fa-house-chimney",
+      note: "Tilak, Mati Mangala and Mandap Puja with the family" },
+    { title: "Departure for Hotel", time: "17:00", from: "home", to: "hotel", icon: "fa-bus",
+      note: "Arranged cars and buses for all guests" },
+    { title: "Wedding at Hotel",    time: "20:00", venue: "hotel", icon: "fa-fire",
+      note: "Baraat Welcome and Pheras" }
+  ],
+
+  /* Events: venue = "home" | "hotel". type "transfer" shows the departure banner (from -> to).
+     time "" = placeholder. image "" = placeholder. icon = Font Awesome name (optional). */
   events: [
-    { title: "Tilak Ceremony",                date: "2027-02-22", time: "", venue: "[Venue]", address: "[Address]", image: "", mapsUrl: "",
+    { title: "Tilak Ceremony",            date: "2027-02-22", time: "", venue: "home", icon: "fa-sun", image: "",
       description: "The bride's family visits the groom to apply the sacred tilak and bless him for the journey ahead." },
-    { title: "Mati Mangala Ceremony",         date: "2027-02-22", time: "", venue: "[Venue]", address: "[Address]", image: "", mapsUrl: "",
+    { title: "Mati Mangala Ceremony",     date: "2027-02-22", time: "", venue: "home", icon: "fa-seedling", image: "",
       description: "Women of the family gather sacred earth with songs and prayers for an auspicious start." },
-    { title: "Mandap Puja",                   date: "2027-02-22", time: "", venue: "[Venue]", address: "[Address]", image: "", mapsUrl: "",
+    { title: "Mandap Puja",               date: "2027-02-22", time: "", venue: "home", icon: "fa-om", image: "",
       description: "Prayers are offered to bless the wedding mandap where the sacred vows will take place." },
-    { title: "Wedding & Baraat Arrival",      date: "2027-02-22", time: "20:00", venue: "[Venue]", address: "[Address]", image: "", mapsUrl: "",
-      description: "The baraat arrives with music and dance, followed by the sacred pheras as Vibha and Baliram take their seven vows." },
-    { title: "Wedding Feast & Baraat Welcome", date: "2027-02-22", time: "", venue: "[Venue]", address: "[Address]", image: "", mapsUrl: "",
-      description: "A warm welcome for the baraat with a festive dinner shared by both families." },
-    { title: "Bride's Farewell (Vidaai)",     date: "2027-02-22", time: "", venue: "[Venue]", address: "[Address]", image: "", mapsUrl: "",
-      description: "An emotional farewell as the bride leaves her parents' home with love and blessings." }
+    { title: "Departure for Hotel",       date: "2027-02-22", time: "17:00", type: "transfer", from: "home", to: "hotel", icon: "fa-bus",
+      description: "Guests will travel together from the family residence to the wedding hotel in arranged cars and buses." },
+    { title: "Wedding Ceremony",          date: "2027-02-22", time: "20:00", venue: "hotel", icon: "fa-fire", image: "",
+      description: "A warm Baraat Welcome, followed by the sacred pheras as Vibha and Baliram take their seven vows." },
+    { title: "Wedding Feast",             date: "2027-02-22", time: "", venue: "hotel", icon: "fa-utensils", image: "",
+      description: "A festive dinner shared by both families to celebrate the newlyweds." },
+    { title: "Bride's Farewell (Vidaai)", date: "2027-02-22", time: "", venue: "hotel", icon: "fa-heart", image: "",
+      description: "An emotional farewell as the bride leaves with love and blessings for her new home." }
   ],
 
   /* Gallery: replace src with real photo URLs. ratio is only used for the placeholder shape. */
@@ -1374,6 +1454,7 @@ const CONFIG = {
     brideFamilyLine: CONFIG.brideFamily.line, groomFamilyLine: CONFIG.groomFamily.line,
     blessingLine: CONFIG.blessingLine, inviteMessage: CONFIG.inviteMessage,
     venueName: CONFIG.venue.name, venueAddress: CONFIG.venue.address,
+    eventsIntro: CONFIG.eventsIntro,
     rsvpBy: CONFIG.rsvpBy
   };
   $$("[data-bind]").forEach((el) => { const k = el.dataset.bind; if (k in binds) el.textContent = binds[k]; });
@@ -1384,30 +1465,104 @@ const CONFIG = {
   setImg($("#brideImg"), CONFIG.images.bride, CONFIG.bride, 500, 500);
   setImg($("#groomImg"), CONFIG.images.groom, CONFIG.groom, 500, 500);
 
-  /* ---------- Events ---------- */
-  const icons = ["fa-sun", "fa-seedling", "fa-om", "fa-fire", "fa-utensils", "fa-heart"];
-  const evGrid = $("#eventsGrid");
+  /* ---------- Events (two venues + wedding-day journey) ---------- */
+  const VENUES = {
+    home: CONFIG.venues.home,
+    hotel: Object.assign({}, CONFIG.venues.hotel, { name: CONFIG.venue.name, address: CONFIG.venue.address, mapsUrl: CONFIG.venue.mapsUrl })
+  };
+  const vOf = (k) => VENUES[k] || { label: "", icon: "fa-location-dot", name: "[Venue]", address: "[Address]", mapsUrl: "" };
+  const vLink = (v) => mapsLink(v.mapsUrl, isPlaceholder(v.address) ? "" : `${v.name}, ${v.address}`);
+  const vTag = (k, sm) => { const v = vOf(k); return `<span class="venue-tag ${esc(k)}${sm ? " sm" : ""}"><i class="fa-solid ${esc(v.icon || "fa-location-dot")}" aria-hidden="true"></i>${esc(v.label)}</span>`; };
+  const dirBtnHtml = (v, label) => {
+    const link = vLink(v);
+    return link
+      ? `<a class="btn sm" href="${esc(link)}" target="_blank" rel="noopener"><i class="fa-solid fa-diamond-turn-right"></i> ${esc(label || "Directions")}</a>`
+      : `<span class="btn sm" aria-disabled="true"><i class="fa-solid fa-map"></i> Map coming soon</span>`;
+  };
+  const timeText = (t, suffix) => /^\d{2}:\d{2}$/.test(t || "") ? fmtTime(t) + (suffix ? " " + suffix : "") : "[Time]";
+
+  /* Timeline */
+  const jr = $("#journey");
+  CONFIG.journey.forEach((j, i) => {
+    const li = document.createElement("li");
+    li.className = "jr-step reveal" + (i ? " d" + Math.min(i, 3) : "") + (j.venue ? " " + j.venue : "");
+    let place = "";
+    if (j.venue) {
+      const v = vOf(j.venue);
+      place = `<div class="jr-place"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>${esc(v.name)}<small>${esc(v.address)}</small></span></div>${dirBtnHtml(v)}`;
+    } else if (j.from && j.to) {
+      place = `<div class="jr-place"><i class="fa-solid fa-route" aria-hidden="true"></i><span>${esc(vOf(j.from).label)} → ${esc(vOf(j.to).label)}</span></div>`;
+    }
+    li.innerHTML = `
+      <span class="jr-dot"><i class="fa-solid ${esc(j.icon || "fa-circle")}" aria-hidden="true"></i></span>
+      <div class="jr-body">
+        <span class="jr-time">${esc(j.time ? timeText(j.time) : (j.venue ? vOf(j.venue).label : ""))}</span>
+        <h3>${esc(j.title)}</h3>
+        <p>${esc(j.note || "")}</p>
+        ${place}
+      </div>`;
+    jr.appendChild(li);
+  });
+
+  /* Event cards, grouped by consecutive venue */
+  const evWrap = $("#eventsGrid");
+  let curGroup = null, curKey = null, inGroup = 0;
   CONFIG.events.forEach((e, i) => {
-    const link = mapsLink(e.mapsUrl, isPlaceholder(e.address) ? "" : `${e.venue}, ${e.address}`);
+    const no = String(i + 1).padStart(2, "0");
+    const icon = e.icon || "fa-star";
+    if (e.type === "transfer") {
+      curGroup = null; curKey = null;
+      const from = vOf(e.from), to = vOf(e.to);
+      const div = document.createElement("article");
+      div.className = "ev-transfer reveal";
+      div.innerHTML = `
+        <span class="tr-icon" aria-hidden="true"><i class="fa-solid ${esc(icon)}"></i></span>
+        <div>
+          <span class="ev-no">${no} · <i class="fa-solid fa-car-side" aria-hidden="true"></i></span>
+          <h3>${esc(e.title)}</h3>
+          <div class="tr-route">${vTag(e.from, true)}<i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i>${vTag(e.to, true)}</div>
+          <ul class="ev-meta">
+            <li><i class="fa-regular fa-calendar" aria-hidden="true"></i><span>${esc(e.date ? fmtDate(e.date) : "[Date]")}</span></li>
+            <li><i class="fa-regular fa-clock" aria-hidden="true"></i><span>${esc(timeText(e.time))}</span></li>
+          </ul>
+          <p class="desc">${esc(e.description)}</p>
+        </div>
+        <div>${dirBtnHtml(to, "Directions to " + (to.label || "venue"))}</div>`;
+      evWrap.appendChild(div);
+      return;
+    }
+    if (e.venue !== curKey || !curGroup) {
+      curKey = e.venue; inGroup = 0;
+      const v = vOf(e.venue);
+      const g = document.createElement("div");
+      g.className = "ev-group";
+      g.innerHTML = `
+        <div class="ev-group-head reveal"><span class="ln"></span>${vTag(e.venue)}<span class="ln"></span></div>
+        <p class="ev-group-name reveal">${esc(v.name)}<small>${esc(v.address)}</small></p>
+        <div class="events-grid"></div>`;
+      evWrap.appendChild(g);
+      curGroup = $(".events-grid", g);
+    }
+    const v = vOf(e.venue);
     const art = document.createElement("article");
-    art.className = "ev reveal" + (i % 3 ? " d" + (i % 3) : "");
+    art.className = "ev reveal" + (inGroup % 3 ? " d" + (inGroup % 3) : "");
+    inGroup++;
     art.innerHTML = `
       <div class="ev-img"><img alt="${esc(e.title)}" loading="lazy" width="640" height="360"></div>
       <div class="ev-body">
-        <span class="ev-no">${String(i + 1).padStart(2, "0")} · <i class="fa-solid ${icons[i % icons.length]}" aria-hidden="true"></i></span>
+        ${vTag(e.venue, true)}
+        <span class="ev-no">${no} · <i class="fa-solid ${esc(icon)}" aria-hidden="true"></i></span>
         <h3>${esc(e.title)}</h3>
         <ul class="ev-meta">
           <li><i class="fa-regular fa-calendar" aria-hidden="true"></i><span>${esc(e.date ? fmtDate(e.date) : "[Date]")}</span></li>
-          <li><i class="fa-regular fa-clock" aria-hidden="true"></i><span>${esc(fmtTime(e.time))} onwards</span></li>
-          <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>${esc(e.venue)}<small>${esc(e.address)}</small></span></li>
+          <li><i class="fa-regular fa-clock" aria-hidden="true"></i><span>${esc(timeText(e.time, "onwards"))}</span></li>
+          <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>${esc(v.name)}<small>${esc(v.address)}</small></span></li>
         </ul>
         <p class="desc">${esc(e.description)}</p>
-        ${link
-          ? `<a class="btn sm" href="${esc(link)}" target="_blank" rel="noopener"><i class="fa-solid fa-diamond-turn-right"></i> Directions</a>`
-          : `<span class="btn sm" aria-disabled="true"><i class="fa-solid fa-map"></i> Map coming soon</span>`}
+        ${dirBtnHtml(v)}
       </div>`;
     setImg($("img", art), e.image, e.title, 640, 360);
-    evGrid.appendChild(art);
+    curGroup.appendChild(art);
   });
 
   /* ---------- Gallery ---------- */
