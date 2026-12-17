@@ -770,6 +770,11 @@ input,select,textarea{font-size:16px!important}  /* stops focus-zoom on Android/
 
 .op-heart{display:inline-flex;align-items:center;vertical-align:middle;padding:0 .2em!important}
 .op-heart i{font-size:.62em;animation:beat 1.4s ease-in-out infinite;filter:drop-shadow(0 4px 8px rgba(224,48,62,.35))}
+
+/* Hero: clasped hands between names */
+.hero-text .hands-amp{display:block!important;width:clamp(150px,46vw,240px);margin:clamp(2px,1.5vw,10px) auto clamp(4px,2vw,12px);font-size:1rem!important;line-height:0}
+.hands-amp img{width:100%;height:auto;animation:handsIn 1.4s var(--ease) .4s both}
+@keyframes handsIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
 </style>
 </head>
 
@@ -913,7 +918,7 @@ input,select,textarea{font-size:16px!important}  /* stops focus-zoom on Android/
     <div class="container hero-grid">
       <div class="hero-text">
         <p class="eyebrow reveal">We're Getting Married</p>
-        <h2 class="script reveal d1"><span data-bind="bride">Vibha</span><span class="amp">&amp;</span><span data-bind="groom">Baliram</span></h2>
+        <h2 class="script reveal d1" aria-label="Vibha and Baliram"><span data-bind="bride">Vibha</span><span class="amp hands-amp"><img src="hands.png" alt="" width="900" height="308" decoding="async"></span><span data-bind="groom">Baliram</span></h2>
         <p class="hero-tag reveal d2">Two hearts, one beautiful journey</p>
         <p class="hero-date reveal d2" data-bind="dateLong">[Wedding Date]</p>
         <div class="hero-cta reveal d3">
