@@ -160,6 +160,7 @@ section{position:relative;padding:var(--sec) 0}
 @keyframes draw{to{stroke-dashoffset:0}}
 .op-names{font-size:clamp(50px,15vw,84px);margin:8px 0 2px}
 .op-names .amp{font-family:var(--f-head);font-style:italic;color:var(--gold);font-size:.6em;padding:0 .12em}
+@media (min-width:861px){.op-inner{max-width:760px}.op-names{white-space:nowrap}}
 .op-sub{font-family:var(--f-head);font-style:italic;font-size:clamp(18px,5vw,22px);color:var(--muted);margin-bottom:26px}
 #opener.open .op-inner{opacity:0;transform:scale(.96)}
 #opener.open .frame{opacity:0}
@@ -975,7 +976,6 @@ input,select,textarea{font-size:16px!important}  /* stops focus-zoom on Android/
     <svg class="petal float" style="width:18px;bottom:22%;left:6%;animation-delay:-2s" aria-hidden="true"><use href="#flower"/></svg>
     <div class="container hero-grid">
       <div class="hero-text">
-        <p class="eyebrow reveal">We're Getting Married</p>
         <h2 class="script reveal d1" aria-label="Vibha and Baliram"><span data-bind="bride">Vibha</span><span class="amp hands-amp"><img src="hands.png" alt="" width="900" height="308" decoding="async"></span><span data-bind="groom">Baliram</span></h2>
         <p class="hero-tag reveal d2">Two hearts, one beautiful journey</p>
         <p class="hero-date reveal d2" data-bind="dateLong">[Wedding Date]</p>
