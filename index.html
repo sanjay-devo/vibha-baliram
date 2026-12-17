@@ -1770,7 +1770,7 @@ const CONFIG = {
     const card = document.createElement("div");
     card.className = "c-card reveal" + (i ? " d1" : "");
     card.innerHTML = `<h3>${title}</h3><p class="who">${esc(f.contactName)}</p>
-      <p class="num">${ph ? "+" + ph : "[Phone number]"}</p>
+      <p class="num">${ph ? ph.slice(-10) : "[Phone number]"}</p>
       <div class="c-actions">
         ${ph ? `<a class="btn sm" href="tel:+${ph}"><i class="fa-solid fa-phone"></i> Call</a>` : `<span class="btn sm" aria-disabled="true"><i class="fa-solid fa-phone"></i> Call</span>`}
         ${wa ? `<a class="btn sm solid" href="https://wa.me/${wa}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>` : `<span class="btn sm" aria-disabled="true"><i class="fa-brands fa-whatsapp"></i> WhatsApp</span>`}
