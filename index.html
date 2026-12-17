@@ -21,7 +21,7 @@
 <!-- ========== FONTS & ICONS ========== -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Noto+Serif+Devanagari:wght@400;600;700&family=Sahitya:wght@400;700&family=Rozha+One&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer">
 
 <style>
@@ -828,8 +828,60 @@ input,select,textarea{font-size:16px!important}  /* stops focus-zoom on Android/
 .card-fit .card .names{font-size:74px;margin:12px 0}
 .card-fit .card .when{font-size:14px}
 .card-fit .card .where{font-size:20px}
+/* --- Traditional Hindi invitation card (A4, 620x877 design px) --- */
+.card-fit .card.ic{--hi-body:'Noto Serif Devanagari','Sahitya',serif;--hi-deco:'Sahitya','Noto Serif Devanagari',serif;--hi-name:'Rozha One','Noto Serif Devanagari',serif;
+  justify-content:space-between;align-items:stretch;padding:46px 52px 42px;gap:0;font-family:var(--hi-body);color:var(--dark);
+  background:var(--ivory) radial-gradient(ellipse at 50% 42%,rgba(232,220,200,.45),transparent 70%)}
+.card.ic::before{inset:12px;border:2px solid var(--gold)}
+.card.ic::after{inset:19px;border:1px solid var(--gold)}
+.card.ic .ic-frame{position:absolute;inset:25px;border:1px dashed var(--gold-soft);pointer-events:none}
+.card-fit .card.ic .corner{width:84px;z-index:2}
+.card.ic .corner.tl{top:6px;left:6px}.card.ic .corner.tr{top:6px;right:6px}
+.card.ic .corner.bl{bottom:6px;left:6px}.card.ic .corner.br{bottom:6px;right:6px}
+.card.ic p,.card.ic h4,.card.ic dl{margin:0}
+.ic>*{position:relative;z-index:1}
+.ic-top{text-align:center}
+.ic-ganesh{display:block;width:auto;height:74px;margin:0 auto 6px}
+.ic-shloka{font-family:var(--hi-deco);font-weight:700;font-size:19px;color:var(--brown);letter-spacing:.02em}
+.ic-blessing{text-align:center}
+.ic-lead{font-size:14px;color:var(--muted);margin-bottom:4px!important}
+.ic-parents{font-size:15.5px;font-weight:600;color:var(--dark);line-height:1.5}
+.ic-and{font-family:var(--hi-deco);font-size:14px;color:var(--gold);font-weight:700;line-height:1.3}
+.ic-msg{font-size:13.5px;line-height:1.75;color:var(--brown);max-width:480px;margin:8px auto 0!important}
+.ic-couple{display:flex;align-items:center;justify-content:center;gap:16px;text-align:center}
+.ic-name{font-family:var(--hi-name);font-size:58px;line-height:1.15;color:var(--brown);text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.ic-with{display:flex;align-items:center;gap:6px;font-family:var(--hi-deco);font-weight:700;font-size:15px;color:var(--gold);white-space:nowrap}
+.ic-dot{display:inline-block;width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
+.ic-orn{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--gold)}
+.ic-orn span{height:1px;width:130px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.ic-orn svg{width:18px;height:18px}
+.ic-when{display:grid;grid-template-columns:1.25fr 1fr 1.25fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 0;text-align:center}
+.ic-when>div{padding:0 8px;display:flex;flex-direction:column;gap:1px}
+.ic-when>div+div{border-left:1px solid var(--line)}
+.ic-when b{font-family:var(--hi-deco);font-weight:700;font-size:12.5px;color:var(--gold)}
+.ic-when span{font-size:14px;font-weight:600;color:var(--dark);line-height:1.45}
+.ic-families,.ic-hosts{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.ic-fam,.ic-hosts>div{padding:0 14px;text-align:center}
+.ic-fam+.ic-fam,.ic-hosts>div+div{border-left:1px solid var(--line)}
+.card.ic h4{font-family:var(--hi-deco);font-weight:700;font-size:15px;color:var(--brown);margin-bottom:5px;letter-spacing:.02em}
+.card.ic h4::before,.card.ic h4::after{content:"❖";color:var(--gold);font-size:9px;margin:0 7px;vertical-align:middle}
+.ic-fam dl{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;text-align:left;font-size:12.5px;line-height:1.5}
+.ic-fam dt{color:var(--gold);font-weight:600}
+.ic-fam dt::after{content:" :"}
+.ic-fam dd{margin:0;color:var(--dark)}
+.ic-hosts p{font-size:12.5px;line-height:1.5;color:var(--dark)}
+.ic-close{font-family:var(--hi-deco);font-size:14px;color:var(--brown);text-align:center;font-weight:700}
+.card.ic .ph{color:var(--muted);font-weight:400;font-style:normal}
 @media print{
-  @page{margin:12mm}
+  @page{size:A4 portrait;margin:0}
+  html,body{margin:0;background:#fff}
+  #invitation .container{padding:0;max-width:none}
+  .card-fit{position:fixed!important;top:0;left:0;width:210mm;max-width:none!important;height:297mm;aspect-ratio:auto;margin:0;transform:none!important;opacity:1!important;overflow:hidden}
+  #invitation{min-height:0!important}
+  .card-fit .card{--cs:1.28!important;transform:scale(1.2802)!important}
+}
+@media print{
+  @page{size:A4 portrait;margin:0}
   body{background:#fff}
   body>*:not(main),main>*:not(#invitation),.invite-actions,#invitation .sec-head{display:none!important}
   #invitation{padding:0;background:#fff}
@@ -1128,23 +1180,51 @@ input,select,textarea{font-size:16px!important}  /* stops focus-zoom on Android/
         <h2 id="invTitle"><span class="mask"><span>Our Invitation</span></span></h2>
       </div>
       <div class="card-fit reveal d1" id="cardFit">
-      <article class="card" id="inviteCard">
+      <article class="card ic" id="inviteCard" lang="hi">
         <svg class="corner tl" aria-hidden="true"><use href="#corner"/></svg>
         <svg class="corner tr" aria-hidden="true"><use href="#corner"/></svg>
         <svg class="corner bl" aria-hidden="true"><use href="#corner"/></svg>
         <svg class="corner br" aria-hidden="true"><use href="#corner"/></svg>
-        <svg class="ganesh" viewBox="0 0 64 40" aria-hidden="true"><use href="#lotus"/></svg>
-        <p class="shloka" data-bind="blessingLine"></p>
-        <p class="lead">With the blessings of our elders,</p>
-        <p class="fam" data-bind="brideFamilyLine"></p>
-        <p class="lead">&amp;</p>
-        <p class="fam" data-bind="groomFamilyLine"></p>
-        <p class="lead" data-bind="inviteMessage"></p>
-        <p class="names"><span data-bind="bride">Vibha</span><span class="amp">with</span><span data-bind="groom">Baliram</span></p>
-        <div class="divider in" aria-hidden="true"><span class="ln"></span><svg><use href="#flower"/></svg><span class="ln"></span></div>
-        <p class="when" data-bind="dateTimeLine">[Wedding Date]</p>
-        <p class="where" data-bind="venueName"></p>
-        <p class="bless">Your presence is our greatest blessing.</p>
+        <span class="ic-frame" aria-hidden="true"></span>
+
+        <div class="ic-top">
+          <img class="ic-ganesh" src="ganesh.png" alt="" width="360" height="465" decoding="async">
+          <p class="ic-shloka" data-hi="shloka"></p>
+        </div>
+
+        <div class="ic-blessing">
+          <p class="ic-lead" data-hi="blessingLine"></p>
+          <p class="ic-parents" data-hi="brideParents"></p>
+          <p class="ic-and" data-hi="parentsJoin"></p>
+          <p class="ic-parents" data-hi="groomParents"></p>
+          <p class="ic-msg" data-hi="inviteText"></p>
+        </div>
+
+        <div class="ic-couple" aria-label="वर-वधू">
+          <span class="ic-name" data-hi="bride"></span>
+          <span class="ic-with"><i class="ic-dot" aria-hidden="true"></i><span data-hi="coupleJoin"></span><i class="ic-dot" aria-hidden="true"></i></span>
+          <span class="ic-name" data-hi="groom"></span>
+        </div>
+
+        <div class="ic-orn" aria-hidden="true"><span></span><svg><use href="#flower"/></svg><span></span></div>
+
+        <div class="ic-when">
+          <div><b data-hi="dateLabel"></b><span data-hi="date"></span></div>
+          <div><b data-hi="timeLabel"></b><span data-hi="time"></span></div>
+          <div><b data-hi="venueLabel"></b><span data-hi="venue"></span></div>
+        </div>
+
+        <div class="ic-families">
+          <div class="ic-fam" data-side="brideSide"></div>
+          <div class="ic-fam" data-side="groomSide"></div>
+        </div>
+
+        <div class="ic-hosts">
+          <div><h4 data-hi="welcomeLabel"></h4><p data-hi="welcomeNames"></p></div>
+          <div><h4 data-hi="awaitLabel"></h4><p data-hi="awaitNames"></p></div>
+        </div>
+
+        <p class="ic-close" data-hi="closingLine"></p>
       </article>
       </div>
       <div class="invite-actions reveal">
@@ -1360,6 +1440,44 @@ const CONFIG = {
 
   brideBio: "[A few lines about Vibha: what she loves, what makes her laugh, and what she brings to this new chapter.]",
   groomBio: "[A few lines about Baliram: his passions, his quiet habits, and the moment he knew Vibha was the one.]",
+
+  /* ===== Invitation card (Hindi only). Text in [brackets] is a placeholder: replace it once confirmed. ===== */
+  cardHi: {
+    shloka: "॥ श्री गणेशाय नमः ॥",
+    blessingLine: "बड़ों के आशीर्वाद से",
+    brideParents: "श्री सुरेश कुमार वैश्य एवं श्रीमती कमला देवी वैश्य",
+    parentsJoin: "एवं",
+    groomParents: "[वर के पिता का नाम] एवं [वर की माता का नाम]",
+    inviteText: "परमपिता परमेश्वर की असीम कृपा एवं बड़ों के आशीर्वाद से हमारे प्रिय बच्चों के शुभ विवाह के पावन अवसर पर आप सपरिवार सादर आमंत्रित हैं।",
+    bride: "विभा",
+    coupleJoin: "के साथ",
+    groom: "बलिराम",
+    dateLabel: "दिनांक", date: "सोमवार, 22 फरवरी 2027",
+    timeLabel: "समय", time: "रात्रि 8:00 बजे",
+    venueLabel: "स्थान", venue: "[विवाह स्थल]",
+    // Family detail fields (traditional card structure). Leave [ ] placeholders until confirmed.
+    brideSide: {
+      title: "वधू पक्ष",
+      rows: [
+        ["दादा", "[वधू के दादाजी का नाम]"],
+        ["गोत्र", "[वधू पक्ष का गोत्र]"],
+        ["ग्राम", "[वधू पक्ष का ग्राम]"],
+        ["जिला", "[जिला, राज्य]"]
+      ]
+    },
+    groomSide: {
+      title: "वर पक्ष",
+      rows: [
+        ["दादा", "[वर के दादाजी का नाम]"],
+        ["गोत्र", "[वर पक्ष का गोत्र]"],
+        ["ग्राम", "[वर पक्ष का ग्राम]"],
+        ["जिला", "[जिला, राज्य]"]
+      ]
+    },
+    welcomeLabel: "स्वागताकांक्षी", welcomeNames: "[स्वागतकर्ता परिवारजनों के नाम]",
+    awaitLabel: "प्रतीक्षारत", awaitNames: "[प्रतीक्षारत परिवारजनों के नाम]",
+    closingLine: "आपकी गरिमामयी उपस्थिति एवं शुभाशीर्वाद हमारे लिए अनमोल हैं।"
+  },
 
   blessingLine: "|| Shree Ganeshaya Namah ||",
   inviteMessage: "request the honour of your presence with family at the auspicious wedding ceremony of their beloved children",
@@ -1882,6 +2000,25 @@ const CONFIG = {
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   });
 
+  /* ---------- Invitation card (Hindi) ---------- */
+  (() => {
+    const H = CONFIG.cardHi || {};
+    const put = (el, v) => { el.textContent = v ?? ""; el.classList.toggle("ph", /^\s*\[.*\]\s*$/.test(String(v ?? ""))); };
+    $$("#inviteCard [data-hi]").forEach((el) => put(el, H[el.dataset.hi]));
+    $$("#inviteCard [data-side]").forEach((box) => {
+      const d = H[box.dataset.side] || { title: "", rows: [] };
+      box.innerHTML = "";
+      const h = document.createElement("h4"); h.textContent = d.title; box.appendChild(h);
+      const dl = document.createElement("dl");
+      (d.rows || []).forEach(([k, v]) => {
+        const dt = document.createElement("dt"); dt.textContent = k;
+        const dd = document.createElement("dd"); put(dd, v);
+        dl.append(dt, dd);
+      });
+      box.appendChild(dl);
+    });
+  })();
+
   /* ---------- Keep the A4 card scaled to its box ---------- */
   (() => {
     const fit = $("#cardFit"), c = $("#inviteCard");
@@ -1917,7 +2054,7 @@ const CONFIG = {
     if (link) {
       const txt = await (await fetch(link.href)).text();
       // keep only the latin subsets (what the card actually uses)
-      const blocks = txt.split(/(?=\/\*\s*[\w-]+\s*\*\/)/).filter((b) => /^\/\*\s*latin\s*\*\//.test(b));
+      const blocks = txt.split(/(?=\/\*\s*[\w-]+\s*\*\/)/).filter((b) => /^\/\*\s*(latin|devanagari)\s*\*\//.test(b));
       const urls = [...new Set(blocks.join("").match(/https:\/\/[^)'"]+/g) || [])];
       let done = 0; const map = {};
       onStep(0, urls.length);
