@@ -731,6 +731,24 @@ input,select,textarea{font-size:16px!important}  /* stops focus-zoom on Android/
   .card{box-shadow:none;max-width:100%;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .reveal,.reveal-l,.reveal-r{opacity:1!important;transform:none!important}
 }
+
+/* RSVP final overrides */
+.rsvp-box .choice label{letter-spacing:.02em!important;white-space:nowrap;overflow-wrap:normal;font-size:clamp(12.5px,3.6vw,15px)!important;gap:7px!important;padding:8px 6px!important;min-height:54px!important}
+.rsvp-box .choice label i{font-size:1.15em;flex:none}
+#rsvpForm.submitted .att-step,#rsvpForm.submitted .rsvp-reveal,#rsvpForm.submitted .decline-msg{display:none}
+.thanks-card{text-align:center;padding:clamp(10px,4vw,24px) clamp(4px,3vw,20px) 6px;animation:fadeUp .7s var(--ease) both}
+.tc-ring{width:clamp(70px,20vw,88px);aspect-ratio:1;margin:0 auto 6px;border-radius:50%;background:var(--ivory);display:grid;place-items:center;box-shadow:0 0 0 6px rgba(197,164,109,.12)}
+.tc-ring svg{width:80%;height:80%;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.tc-ring circle{stroke:var(--gold);stroke-width:2;stroke-dasharray:151;stroke-dashoffset:151;animation:draw .8s var(--ease) .1s forwards}
+.tc-ring path{stroke:var(--brown);stroke-width:3;stroke-dasharray:36;stroke-dashoffset:36;animation:draw .5s var(--ease) .75s forwards}
+.tc-script{display:block;font-family:var(--f-script);color:var(--gold);font-size:clamp(26px,7vw,34px);line-height:1.2;margin-top:6px}
+.thanks-card h3{font-family:var(--f-head);font-weight:500;color:var(--dark);font-size:clamp(26px,7.5vw,36px);line-height:1.15;overflow-wrap:anywhere}
+.thanks-card #tcText{color:var(--muted);margin:8px auto 0;max-width:34ch}
+.tc-chip{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:8px 18px;border-radius:40px;background:var(--brown);color:var(--ivory);font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.tc-chip i{color:var(--gold)}
+.tc-note{margin-top:14px;font-family:var(--f-head);font-style:italic;font-size:clamp(18px,5vw,21px);color:var(--brown)}
+.tc-edit{margin-top:14px;background:none;border:0;color:var(--muted);font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.tc-edit:hover{color:var(--brown)}
 </style>
 </head>
 
@@ -1045,7 +1063,7 @@ input,select,textarea{font-size:16px!important}  /* stops focus-zoom on Android/
               <input type="radio" id="attYes" name="attending" value="Attending">
               <label for="attYes"><i class="fa-regular fa-face-smile" aria-hidden="true"></i><span>Joyfully Accept</span></label>
               <input type="radio" id="attNo" name="attending" value="Not Attending">
-              <label for="attNo"><i class="fa-regular fa-envelope" aria-hidden="true"></i><span>Regretfully Decline</span></label>
+              <label for="attNo"><i class="fa-regular fa-face-frown" aria-hidden="true"></i><span>Regretfully Decline</span></label>
             </div>
           </fieldset>
 
@@ -1095,6 +1113,15 @@ input,select,textarea{font-size:16px!important}  /* stops focus-zoom on Android/
               </div>
               <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
             </div>
+          </div>
+          <div class="thanks-card" id="thanksCard" hidden>
+            <div class="tc-ring"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div>
+            <span class="script tc-script">thank you</span>
+            <h3 id="tcTitle">Thank You!</h3>
+            <p id="tcText">We're so happy you're coming.</p>
+            <div class="tc-chip"><i class="fa-solid fa-user-group" aria-hidden="true"></i> <span id="tcGuests">1 Guest</span></div>
+            <p class="tc-note">See you at the wedding!</p>
+            <button type="button" class="tc-edit" id="tcEdit"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i> Change my answer</button>
           </div>
         </form>
       </div>
@@ -1601,6 +1628,9 @@ const CONFIG = {
   }
   const wait = ms => new Promise(r => setTimeout(r, ms));
   function resetBtn() { sBtn.classList.remove("loading", "done"); }
+  $("#tcEdit").addEventListener("click", () => {
+    form.classList.remove("submitted"); $("#thanksCard").hidden = true; status.textContent = "";
+  });
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -1616,23 +1646,30 @@ const CONFIG = {
         if (!res.ok) throw new Error(res.status);
         await wait(Math.max(0, 1200 - (Date.now() - t0)));
         sBtn.classList.remove("loading"); sBtn.classList.add("done"); sparkles();
-        status.textContent = "Thank you, " + d.name.split(" ")[0] + "! Your RSVP for " + d.guests + " guest" + (d.guests === "1" ? "" : "s") + " has been received.";
-        setTimeout(() => { form.querySelectorAll("#gName,#gPhone,#gEmail").forEach(i => i.value = ""); $("#gc1").checked = true; }, 1500);
+        const first = d.name.split(" ")[0];
+        $("#tcTitle").textContent = "Thank You, " + first + "!";
+        $("#tcText").textContent = "We're so happy you're coming. Your reply has reached us.";
+        $("#tcGuests").textContent = d.guests + (d.guests === "1" ? " Guest" : " Guests");
+        setTimeout(() => {
+          form.classList.add("submitted"); $("#thanksCard").hidden = false; resetBtn();
+          $("#rsvp").scrollIntoView({ behavior: "smooth", block: "start" });
+          form.querySelectorAll("#gName,#gPhone,#gEmail").forEach(i => i.value = ""); $("#gc1").checked = true;
+        }, 1300);
       } else {
         /* No storage set up: send the RSVP through WhatsApp instead */
-        const msg = "Wedding RSVP – Vibha & Baliram\nName: " + d.name + "\nAttending: Yes\nGuests: " + d.guests +
+        const msg = "Wedding Reply – Vibha & Baliram\nName: " + d.name + "\nAttending: Yes\nGuests: " + d.guests +
           (d.phone ? "\nMobile: " + d.phone : "") + (d.email ? "\nEmail: " + d.email : "");
         const num = String(CONFIG.whatsappNumber || "").replace(/\D/g, "");
         await wait(1000);
         sBtn.classList.remove("loading"); sBtn.classList.add("done"); sparkles();
-        status.textContent = "WhatsApp is opening with your RSVP. Tap send there to deliver it to the family.";
+        status.textContent = "WhatsApp is opening. Tap send there so the family gets your reply.";
         await wait(700);
         window.open((num ? "https://wa.me/" + num : "https://wa.me/") + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
       }
       setTimeout(resetBtn, 4500);
     } catch (err) {
       resetBtn();
-      status.textContent = "Sorry, we couldn't send your RSVP. Please check your connection and try again.";
+      status.textContent = "Sorry, your reply didn't go through. Please check your internet and try again.";
     }
   });
 
