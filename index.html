@@ -28,14 +28,17 @@
 /* =========================================================
    1. DESIGN TOKENS
    ========================================================= */
+/* Clear, classic ampersand everywhere (Playfair Display '&' only) */
+@font-face{font-family:'AmpFix';font-style:normal;font-weight:100 900;font-display:block;unicode-range:U+0026;src:url(data:font/woff2;base64,d09GMgABAAAAAAQsABAAAAAAB6wAAAPRAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhQbHhwoBmA/U1RBVEQAPBEICoNEgw0LCAABNgIkAwwEIAWFXgcgDAcbWQbIxIfe8/szk7mqL1Tmmkq7cLrrds0nK/uIPy6cq0s1dTxgnSAhjcj9f9r9fqHU0ggbx0olCHmAKaAci9jVZL+4QcdKEAAq+DxxEJwKGNFKSstrW+EO9s4qyz+QIQ63gKLca3bINg+NO/TLeUaLyAW4ANRBO8HUdMdJP3xIKvKes6ByIfjVDy/KWyuBV8AjnGXLLoacbcN1nj5iBSmlb1gIwK2x3B0UgE8jCA2tmJi0Le3qlG1olqhB4AP2k58SzbrJKg1CyYUHkgQcnfyF7GQMkUJXFwFdAbUXyozIP8vfUQ2MCssytBfgGtZ19/iMyb7wA89m+GGUscaKNa4qtyEVU8843ww7dO8xiM8oHM8R+8MRh59SOL6A+GjU3U8rnXdCPKhwPOf3zhcQv/xS6ZQkidhvey3d/8svIX7xhcLx1VdfEbv0+fsRT730GLE//LI04vwS4isfpN7xzhdfhL7xAcQHn1U6777b/677iP15pfNZiC+8o3C89xqxvy5V3C1JGe9/TOwPvadwHPS5894V/Hkvv20ZYew5dsgkvCMg+5VwjfJ8xLMaw3xAQIze/z+hesGYWpyXp494nnIKr1qVx1WV9+Kdw8W1JaUVvWsSGlMH/KvjY4pivKQ3/z5W7JMzkFtQO7+reLRidVBPYUpPdkZ07X/XUtV/iHrDqV8KvU7pitoqiiI97p3NvFDhW+hdYT4frP/1VV93a4RvyHuB+jqDUas3dey38O+MxkR1V8fU3VPtXeen3mIyma5VmZW/hLqaNIG9+oAeg15XD+6+Sbkylv733QPa3IvuHPeXkcJXpoba7ur3hbddvXVB1rCP2A5ucZRglLP6725duFXGPuKwKS/kaDJycQFhrgvJH07jcARu2AbX31imT/RhaepiHgAJJaEXBG88LkFDocFfGg6FuGeRfda4QI/dGlfEYtipQapHgSbzsMEXIZX6CdVSBda474BmLGAOQ5hHFWzuuVlMYQR1GMMoksswhw4PIT2BSdiqYhsWkY0E95wVIxAwhUXYLByfIHxuFvFYgIAJJKAB5ahFI2YxhFUYxxCmIKAUU7Bi8cVy3DzCdhDG+HYB8+CRhHgkIxEpp+IclKMVle7MRhU244mEfL1aIK3iPW2+vAQLWMSqfRpYAPw6FEnIAL/rJMbAj3etEQIWMI0xjNDdRVjGTpJV2GrxkaxlrZ57AlMfncswHMOImNwJGBnNvQzW/bAT7FqdMLuuuOooxILHivGAZwdJdwtYvlM3j3KWk+vC9RbM7Wm7YA+CVY7K9ckn4YPSZ4i85RG2CwAA) format('woff2')}
+@font-face{font-family:'AmpFix';font-style:italic;font-weight:100 900;font-display:block;unicode-range:U+0026;src:url(data:font/woff2;base64,d09GMgABAAAAAAQsABAAAAAAB6wAAAPRAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhQbHhwoBmA/U1RBVEQAPBEICoNEgw0LCAABNgIkAwwEIAWFXgcgDAcbWQbIxIfe8/szk7mqL1Tmmkq7cLrrds0nK/uIPy6cq0s1dTxgnSAhjcj9f9r9fqHU0ggbx0olCHmAKaAci9jVZL+4QcdKEAAq+DxxEJwKGNFKSstrW+EO9s4qyz+QIQ63gKLca3bINg+NO/TLeUaLyAW4ANRBO8HUdMdJP3xIKvKes6ByIfjVDy/KWyuBV8AjnGXLLoacbcN1nj5iBSmlb1gIwK2x3B0UgE8jCA2tmJi0Le3qlG1olqhB4AP2k58SzbrJKg1CyYUHkgQcnfyF7GQMkUJXFwFdAbUXyozIP8vfUQ2MCssytBfgGtZ19/iMyb7wA89m+GGUscaKNa4qtyEVU8843ww7dO8xiM8oHM8R+8MRh59SOL6A+GjU3U8rnXdCPKhwPOf3zhcQv/xS6ZQkidhvey3d/8svIX7xhcLx1VdfEbv0+fsRT730GLE//LI04vwS4isfpN7xzhdfhL7xAcQHn1U6777b/677iP15pfNZiC+8o3C89xqxvy5V3C1JGe9/TOwPvadwHPS5894V/Hkvv20ZYew5dsgkvCMg+5VwjfJ8xLMaw3xAQIze/z+hesGYWpyXp494nnIKr1qVx1WV9+Kdw8W1JaUVvWsSGlMH/KvjY4pivKQ3/z5W7JMzkFtQO7+reLRidVBPYUpPdkZ07X/XUtV/iHrDqV8KvU7pitoqiiI97p3NvFDhW+hdYT4frP/1VV93a4RvyHuB+jqDUas3dey38O+MxkR1V8fU3VPtXeen3mIyma5VmZW/hLqaNIG9+oAeg15XD+6+Sbkylv733QPa3IvuHPeXkcJXpoba7ur3hbddvXVB1rCP2A5ucZRglLP6725duFXGPuKwKS/kaDJycQFhrgvJH07jcARu2AbX31imT/RhaepiHgAJJaEXBG88LkFDocFfGg6FuGeRfda4QI/dGlfEYtipQapHgSbzsMEXIZX6CdVSBda474BmLGAOQ5hHFWzuuVlMYQR1GMMoksswhw4PIT2BSdiqYhsWkY0E95wVIxAwhUXYLByfIHxuFvFYgIAJJKAB5ahFI2YxhFUYxxCmIKAUU7Bi8cVy3DzCdhDG+HYB8+CRhHgkIxEpp+IclKMVle7MRhU244mEfL1aIK3iPW2+vAQLWMSqfRpYAPw6FEnIAL/rJMbAj3etEQIWMI0xjNDdRVjGTpJV2GrxkaxlrZ57AlMfncswHMOImNwJGBnNvQzW/bAT7FqdMLuuuOooxILHivGAZwdJdwtYvlM3j3KWk+vC9RbM7Wm7YA+CVY7K9ckn4YPSZ4i85RG2CwAA) format('woff2')}
 :root{
   --ivory:#FAF7F0; --champagne:#E8DCC8; --gold:#C5A46D; --brown:#6B5143;
   --dark:#29231F; --white:#FFFFFF; --muted:#8A7666;
   --gold-soft:rgba(197,164,109,.35); --line:rgba(197,164,109,.45);
-  --f-head:'Cormorant Garamond',Georgia,serif;
-  --f-body:'Lato',system-ui,-apple-system,sans-serif;
-  --f-script:'Great Vibes',cursive;
-  --f-edit:'Playfair Display',Georgia,serif;
+  --f-head:'AmpFix','Cormorant Garamond',Georgia,serif;
+  --f-body:'AmpFix','Lato',system-ui,-apple-system,sans-serif;
+  --f-script:'AmpFix','Great Vibes',cursive;
+  --f-edit:'AmpFix','Playfair Display',Georgia,serif;
   --pad:clamp(16px,5vw,40px);
   --sec:clamp(56px,11vw,120px);
   --radius:14px;
