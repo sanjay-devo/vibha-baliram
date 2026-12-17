@@ -142,8 +142,8 @@ section{position:relative;padding:var(--sec) 0}
   transition:transform 1.4s var(--ease) .25s;
   background-image:radial-gradient(circle at 50% 50%,rgba(232,220,200,.55),transparent 70%);
 }
-#opener .door.l{left:0;border-right:1px solid var(--line)}
-#opener .door.r{right:0;border-left:1px solid var(--line)}
+#opener .door.l{left:0}
+#opener .door.r{right:0}
 #opener .frame{
   position:absolute;inset:14px;border:1px solid var(--line);pointer-events:none;
   transition:opacity .6s
@@ -762,7 +762,7 @@ input,select,textarea{font-size:16px!important}  /* stops focus-zoom on Android/
 .nav.menu-open .brand-wrap{opacity:0;pointer-events:none}
 .brand{display:inline-flex;align-items:center}
 .brand-heart{font-size:.5em;margin:0 .22em;animation:beat 1.4s ease-in-out infinite}
-.nav-cd{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border:1px solid var(--line);border-radius:40px;background:rgba(255,255,255,.6);
+.nav-cd{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border:1px solid var(--line);border-radius:40px;background:rgba(255,255,255,.6);
   color:var(--brown);font-size:clamp(11px,3.2vw,13px);font-weight:700;letter-spacing:.04em;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.2}
 .nav-cd .nc-dot{width:7px;height:7px;border-radius:50%;background:var(--love);flex:none;box-shadow:0 0 0 0 rgba(224,48,62,.5);animation:live 1.6s infinite}
 @keyframes live{0%{box-shadow:0 0 0 0 rgba(224,48,62,.55)}70%{box-shadow:0 0 0 7px rgba(224,48,62,0)}100%{box-shadow:0 0 0 0 rgba(224,48,62,0)}}
@@ -777,6 +777,7 @@ input,select,textarea{font-size:16px!important}  /* stops focus-zoom on Android/
 @media (min-width:860px){.hero-text .script .amp.hands-amp{width:clamp(220px,22vw,300px);margin:8px 0 12px .3em!important}}
 .hands-amp img{width:100%;height:auto;animation:handsIn 1.4s var(--ease) .4s both}
 @keyframes handsIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+.nc-ic{color:var(--gold);font-size:.95em}
 </style>
 </head>
 
@@ -874,7 +875,7 @@ input,select,textarea{font-size:16px!important}  /* stops focus-zoom on Android/
   <div class="container">
     <div class="brand-wrap">
       <a href="#home" class="brand" aria-label="Back to top"><span data-bind="brideInitial">V</span><i class="fa-solid fa-heart brand-heart" aria-hidden="true"></i><span data-bind="groomInitial">B</span></a>
-      <a href="#countdown" class="nav-cd" id="navCd" aria-label="Time left for the wedding"><span class="nc-dot" aria-hidden="true"></span><span id="ncText">--d --:--:--</span></a>
+      <a href="#countdown" class="nav-cd" id="navCd" aria-label="Time left for the wedding"><i class="fa-regular fa-clock nc-ic" aria-hidden="true"></i><span id="ncText">--d --:--:--</span></a>
     </div>
     <nav aria-label="Main">
       <ul class="nav-links" id="navLinks">
