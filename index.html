@@ -480,8 +480,10 @@ fieldset.field{border:0}
 .choice input:checked+label{box-shadow:0 8px 22px -12px rgba(107,81,67,.6)}
 .rsvp-reveal{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .6s var(--ease),opacity .5s var(--ease),margin .6s var(--ease);margin-top:0;pointer-events:none}
 .rsvp-reveal.open{grid-template-rows:1fr;opacity:1;margin-top:26px;pointer-events:auto}
-.rsvp-reveal-in{overflow:hidden;min-height:0}
-.rsvp-reveal.open .rsvp-reveal-in{padding-top:22px;border-top:1px dashed var(--line)}
+.rsvp-reveal-in{overflow:hidden;min-height:0;padding:0 8px;margin:0 -8px}
+.rsvp-reveal.settled .rsvp-reveal-in{overflow:visible}
+.rsvp-reveal.open .rsvp-reveal-in{padding-bottom:30px;margin-bottom:-24px}
+.rsvp-reveal-in::before{content:"";display:block;border-top:1px dashed var(--line);margin-bottom:22px}
 .rsvp-reveal .form-row{opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
 .rsvp-reveal.open .form-row,.rsvp-reveal.open .form-actions{opacity:1;transform:none}
 .rsvp-reveal.open .form-row:nth-child(1){transition-delay:.12s}
@@ -495,11 +497,11 @@ fieldset.field{border:0}
 @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
 /* Guest count picker */
-.guest-pick{display:flex;justify-content:space-between;gap:8px}
+.guest-pick{display:flex;justify-content:space-between;gap:8px;padding:5px 5px 6px;margin:0 -5px}
 .guest-pick input{position:absolute;opacity:0;pointer-events:none}
 .guest-pick label{flex:1 1 0;max-width:56px;aspect-ratio:1;display:grid;place-items:center;margin:0!important;border-radius:50%;
   border:1px solid var(--champagne);background:var(--ivory);cursor:pointer;
-  font-family:var(--f-head)!important;font-size:21px!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important;color:var(--dark)!important;
+  font-family:var(--f-head)!important;font-size:22px!important;font-weight:600!important;font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1;letter-spacing:0!important;text-transform:none!important;color:var(--dark)!important;
   transition:background .3s,color .3s,border-color .3s,transform .3s var(--ease),box-shadow .3s}
 .guest-pick label:hover{border-color:var(--gold)}
 .guest-pick input:checked+label{background:var(--brown);border-color:var(--brown);color:var(--ivory)!important;box-shadow:0 0 0 3px var(--ivory),0 0 0 4px var(--gold),0 8px 18px -10px rgba(107,81,67,.7);animation:pop .4s var(--ease)}
@@ -1194,7 +1196,7 @@ const CONFIG = {
 
   /* RSVP storage: paste a Google Apps Script Web App URL (or any endpoint
      accepting POST form data). Empty = form explains it is not connected. */
-  rsvpEndpoint: "",
+  rsvpEndpoint: "https://rs-chat-sanjay-default-rtdb.firebaseio.com/vibha-baliram.json",
 
   musicUrl: "",               // e.g. "music/shehnai.mp3" — never autoplays
 
@@ -1576,7 +1578,9 @@ const CONFIG = {
   const fieldsBox = $("#rsvpFields"), declineMsg = $("#declineMsg"), sBtn = $("#rsvpSubmit");
   form.querySelectorAll("input[name=attending]").forEach(r => r.addEventListener("change", () => {
     const yes = $("#attYes").checked;
+    fieldsBox.classList.remove("settled"); clearTimeout(fieldsBox._t);
     fieldsBox.classList.toggle("open", yes);
+    if (yes) fieldsBox._t = setTimeout(() => fieldsBox.classList.add("settled"), 750);
     fieldsBox.setAttribute("aria-hidden", yes ? "false" : "true");
     fieldsBox.querySelectorAll("input,button").forEach(el => el.tabIndex = yes ? 0 : -1);
     declineMsg.hidden = yes; declineMsg.setAttribute("aria-hidden", yes ? "true" : "false");
@@ -1607,12 +1611,13 @@ const CONFIG = {
     const t0 = Date.now();
     try {
       if (CONFIG.rsvpEndpoint) {
-        const fd = new FormData(); Object.entries(d).forEach(([k, v]) => fd.append(k, v));
-        const res = await fetch(CONFIG.rsvpEndpoint, { method: "POST", body: fd });
+        const payload = Object.assign({}, d, { submittedAt: { ".sv": "timestamp" }, submittedLocal: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }) });
+        const res = await fetch(CONFIG.rsvpEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
         if (!res.ok) throw new Error(res.status);
         await wait(Math.max(0, 1200 - (Date.now() - t0)));
         sBtn.classList.remove("loading"); sBtn.classList.add("done"); sparkles();
         status.textContent = "Thank you, " + d.name.split(" ")[0] + "! Your RSVP for " + d.guests + " guest" + (d.guests === "1" ? "" : "s") + " has been received.";
+        setTimeout(() => { form.querySelectorAll("#gName,#gPhone,#gEmail").forEach(i => i.value = ""); $("#gc1").checked = true; }, 1500);
       } else {
         /* No storage set up: send the RSVP through WhatsApp instead */
         const msg = "Wedding RSVP – Vibha & Baliram\nName: " + d.name + "\nAttending: Yes\nGuests: " + d.guests +
