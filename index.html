@@ -367,7 +367,7 @@ section{position:relative;padding:var(--sec) 0}
 .ev p.desc{color:var(--muted);font-size:.93em;margin-bottom:16px;flex:1}
 .ev .btn{align-self:flex-start}
 @media (min-width:640px){.events-grid{grid-template-columns:repeat(2,1fr)}}
-@media (min-width:1000px){.events-grid{grid-template-columns:repeat(6,1fr)}.ev{grid-column:span 2}}
+@media (min-width:1000px){.events-grid{display:flex;flex-wrap:wrap;justify-content:center}.ev{flex:0 0 calc((100% - 44px) / 3)}}
 @media (min-width:640px) and (max-width:999px){.ev:last-child:nth-child(odd){grid-column:1/-1;max-width:calc(50% - 11px);justify-self:center;width:100%}}
 
 /* --- Wedding-day journey (timeline) --- */
@@ -1503,25 +1503,25 @@ const CONFIG = {
   /* Wedding-day timeline shown at the top of the Events section. */
   journey: [
     { title: "Home Ceremonies",     time: "",      venue: "home",  icon: "fa-house-chimney",
-      note: "Tilak, Mati Mangala and Mandap Puja with the family" },
+      note: "Mati Mangala and Mandap Puja with the family" },
     { title: "Departure for Hotel", time: "17:00", from: "home", to: "hotel", icon: "fa-bus",
       note: "Arranged cars and buses for all guests" },
-    { title: "Wedding at Hotel",    time: "20:00", venue: "hotel", icon: "fa-hotel",
-      note: "Baraat Welcome and Pheras" }
+    { title: "Tilak & Wedding at Hotel", time: "20:00", venue: "hotel", icon: "fa-hotel",
+      note: "Tilak and Wedding, both at 8:00 PM" }
   ],
 
   /* Events: venue = "home" | "hotel". type "transfer" shows the departure banner (from -> to).
      time "" = placeholder. image "" = placeholder. icon = Font Awesome name (optional). */
   events: [
-    { title: "Tilak Ceremony",            date: "2027-02-22", time: "", venue: "home", icon: "fa-sun", image: "",
-      description: "The bride's family visits the groom to apply the sacred tilak and bless him for the journey ahead." },
     { title: "Mati Mangala Ceremony",     date: "2027-02-22", time: "", venue: "home", icon: "fa-seedling", image: "",
       description: "Women of the family gather sacred earth with songs and prayers for an auspicious start." },
     { title: "Mandap Puja",               date: "2027-02-22", time: "", venue: "home", icon: "fa-om", image: "",
       description: "Prayers are offered to bless the wedding mandap where the sacred vows will take place." },
     { title: "Departure for Hotel",       date: "2027-02-22", time: "17:00", type: "transfer", from: "home", to: "hotel", icon: "fa-bus",
       description: "Guests will travel together from the family residence to the wedding hotel in arranged cars and buses." },
-    { title: "Wedding Ceremony",          date: "2027-02-22", time: "20:00", venue: "hotel", icon: "fa-ring", image: "",
+    { title: "Tilak",                     date: "2027-02-22", time: "20:00", venue: "hotel", icon: "fa-sun", image: "",
+      description: "The sacred tilak ceremony, blessing the groom for the journey ahead." },
+    { title: "Wedding",                   date: "2027-02-22", time: "20:00", venue: "hotel", icon: "fa-ring", image: "",
       description: "A warm Baraat Welcome, followed by the sacred pheras as Vibha and Baliram take their seven vows." },
     { title: "Wedding Feast",             date: "2027-02-22", time: "", venue: "hotel", icon: "fa-utensils", image: "",
       description: "A festive dinner shared by both families to celebrate the newlyweds." },
