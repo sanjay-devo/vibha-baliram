@@ -756,6 +756,17 @@ input,select,textarea{font-size:16px!important}  /* stops focus-zoom on Android/
 .m-menu .mm-foot .mm-mono{font-family:var(--f-script);font-size:52px!important;letter-spacing:0!important;text-transform:none!important;color:var(--gold)!important;line-height:1.1;display:flex;align-items:center;justify-content:center;gap:14px;margin:0}
 .mm-mono i{font-size:22px;animation:beat 1.4s ease-in-out infinite}
 @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.22)}30%{transform:scale(1)}45%{transform:scale(1.14)}}
+
+/* Header: V heart B + live countdown */
+.brand-wrap{display:flex;align-items:center;gap:clamp(8px,2.6vw,16px);min-width:0;transition:opacity .3s}
+.nav.menu-open .brand-wrap{opacity:0;pointer-events:none}
+.brand{display:inline-flex;align-items:center}
+.brand-heart{font-size:.5em;margin:0 .22em;animation:beat 1.4s ease-in-out infinite}
+.nav-cd{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border:1px solid var(--line);border-radius:40px;background:rgba(255,255,255,.6);
+  color:var(--brown);font-size:clamp(11px,3.2vw,13px);font-weight:700;letter-spacing:.04em;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.2}
+.nav-cd .nc-dot{width:7px;height:7px;border-radius:50%;background:var(--love);flex:none;box-shadow:0 0 0 0 rgba(224,48,62,.5);animation:live 1.6s infinite}
+@keyframes live{0%{box-shadow:0 0 0 0 rgba(224,48,62,.55)}70%{box-shadow:0 0 0 7px rgba(224,48,62,0)}100%{box-shadow:0 0 0 0 rgba(224,48,62,0)}}
+@media (max-width:360px){.nav-cd{padding:4px 8px;gap:5px;font-size:10.5px}}
 </style>
 </head>
 
@@ -851,7 +862,10 @@ input,select,textarea{font-size:16px!important}  /* stops focus-zoom on Android/
      ====================================================== -->
 <header class="nav" id="nav">
   <div class="container">
-    <a href="#home" class="brand" aria-label="Back to top"><span data-bind="brideInitial">V</span><b>&amp;</b><span data-bind="groomInitial">B</span></a>
+    <div class="brand-wrap">
+      <a href="#home" class="brand" aria-label="Back to top"><span data-bind="brideInitial">V</span><i class="fa-solid fa-heart brand-heart" aria-hidden="true"></i><span data-bind="groomInitial">B</span></a>
+      <a href="#countdown" class="nav-cd" id="navCd" aria-label="Time left for the wedding"><span class="nc-dot" aria-hidden="true"></span><span id="ncText">--d --:--:--</span></a>
+    </div>
     <nav aria-label="Main">
       <ul class="nav-links" id="navLinks">
         <li><a href="#home">Home</a></li>
@@ -1517,6 +1531,24 @@ const CONFIG = {
   onScroll();
   toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }));
 
+  /* ---------- Real time (server clock, not the phone's) ---------- */
+  let clockOffset = 0;
+  const realNow = () => Date.now() + clockOffset;
+  (async function syncClock() {
+    try {
+      const t0 = Date.now();
+      const r = await fetch(location.href.split("#")[0] + (location.search ? "&" : "?") + "t=" + t0, { method: "HEAD", cache: "no-store" });
+      const hd = r.headers.get("date");
+      if (hd) { const srv = Date.parse(hd); if (!isNaN(srv)) { clockOffset = srv + (Date.now() - t0) / 2 - Date.now(); return; } }
+    } catch (e) {}
+    try {
+      const r = await fetch("https://timeapi.io/api/Time/current/zone?timeZone=Asia/Kolkata", { cache: "no-store" });
+      const j = await r.json();
+      const srv = Date.parse(j.dateTime + "+05:30");
+      if (!isNaN(srv)) clockOffset = srv - Date.now();
+    } catch (e) {}
+  })();
+
   /* ---------- Countdown ---------- */
   const cd = { d: $("#cdD"), h: $("#cdH"), m: $("#cdM"), s: $("#cdS") }, cdMsg = $("#cdMsg");
   function setNum(el, v) {
@@ -1527,7 +1559,13 @@ const CONFIG = {
   let cdTimer = null;
   function tickCountdown() {
     if (!weddingDT) { cdMsg.textContent = "The date will be announced soon."; return false; }
-    const diff = weddingDT - Date.now();
+    const diff = weddingDT - realNow();
+    const ncT = $("#ncText");
+    if (ncT) {
+      if (diff <= 0) ncT.textContent = diff > -86400000 ? "Today is the day!" : "Just married";
+      else { const q = Math.floor(diff / 1000), p2 = n => String(n).padStart(2, "0");
+        ncT.textContent = Math.floor(q / 86400) + "d " + p2(Math.floor((q % 86400) / 3600)) + ":" + p2(Math.floor((q % 3600) / 60)) + ":" + p2(q % 60); }
+    }
     if (diff <= 0) {
       ["d", "h", "m", "s"].forEach((k) => setNum(cd[k], "00"));
       cdMsg.textContent = diff > -86400000 ? "Today is the day! Thank you for celebrating with us." : "Happily married. Thank you for your love and blessings.";
