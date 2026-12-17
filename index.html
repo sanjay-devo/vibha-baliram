@@ -709,7 +709,7 @@ input,select,textarea{font-size:16px!important}  /* stops focus-zoom on Android/
   .card .corner{width:42px}
   .card .names{font-size:44px}
   .card .lead{font-size:15px;margin:12px 0 4px}
-  .invite-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:340px;margin:20px auto 0}
+  .invite-actions{display:flex;justify-content:center;max-width:340px;margin:20px auto 0}
 
   /* Gallery */
   .gallery-grid{column-gap:8px}
@@ -1075,7 +1075,7 @@ input,select,textarea{font-size:16px!important}  /* stops focus-zoom on Android/
         <span class="script">with joy</span>
         <h2 id="invTitle"><span class="mask"><span>Our Invitation</span></span></h2>
       </div>
-      <article class="card reveal d1">
+      <article class="card reveal d1" id="inviteCard">
         <svg class="corner tl" aria-hidden="true"><use href="#corner"/></svg>
         <svg class="corner tr" aria-hidden="true"><use href="#corner"/></svg>
         <svg class="corner bl" aria-hidden="true"><use href="#corner"/></svg>
@@ -1094,8 +1094,7 @@ input,select,textarea{font-size:16px!important}  /* stops focus-zoom on Android/
         <p class="bless">Your presence is our greatest blessing.</p>
       </article>
       <div class="invite-actions reveal">
-        <button class="btn solid" id="printBtn"><i class="fa-solid fa-print"></i> Print Invitation</button>
-        <button class="btn" id="shareBtn2"><i class="fa-brands fa-whatsapp"></i> Share</button>
+        <button class="btn solid" id="downloadCardBtn"><i class="fa-solid fa-download"></i> <span>Download Card</span></button>
       </div>
     </div>
   </section>
@@ -1829,19 +1828,72 @@ const CONFIG = {
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   });
 
-  /* ---------- Print & share ---------- */
-  $("#printBtn").addEventListener("click", () => {
-    // ensure invitation is fully visible before printing
-    $$("#invitation .reveal").forEach((el) => el.classList.add("in"));
-    window.print();
-  });
-  function shareInvite() {
-    const url = location.protocol.startsWith("http") ? location.href.split("#")[0] : "";
-    const text = `You're invited to the wedding of ${CONFIG.bride} & ${CONFIG.groom}` +
-      (weddingDT ? ` on ${dateLong}` : "") + ". " + (url ? "View the invitation: " + url : "");
-    window.open("https://wa.me/?text=" + encodeURIComponent(text.trim()), "_blank", "noopener");
+  /* ---------- Download invitation card as PNG (saves to gallery on phones) ---------- */
+  let h2iPromise = null;
+  function loadHtmlToImage() {
+    if (window.htmlToImage) return Promise.resolve(window.htmlToImage);
+    if (!h2iPromise) h2iPromise = new Promise((res, rej) => {
+      const sc = document.createElement("script");
+      sc.src = "https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js";
+      sc.onload = () => res(window.htmlToImage);
+      sc.onerror = () => { h2iPromise = null; rej(new Error("load failed")); };
+      document.head.appendChild(sc);
+    });
+    return h2iPromise;
   }
-  $("#shareBtn2").addEventListener("click", shareInvite);
+  // <use href="#symbol"> can't be resolved inside the rendered image, so inline them during capture
+  function inlineSvgUses(root) {
+    const restore = [];
+    root.querySelectorAll("svg use").forEach((u) => {
+      const id = (u.getAttribute("href") || u.getAttribute("xlink:href") || "").replace("#", "");
+      const sym = id && document.getElementById(id);
+      const svg = u.closest("svg");
+      if (!sym || !svg) return;
+      const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      for (const a of sym.attributes) if (!["id", "viewBox"].includes(a.name)) g.setAttribute(a.name, a.value);
+      g.innerHTML = sym.innerHTML;
+      const hadVB = svg.hasAttribute("viewBox");
+      if (!hadVB && sym.getAttribute("viewBox")) svg.setAttribute("viewBox", sym.getAttribute("viewBox"));
+      u.replaceWith(g);
+      restore.push(() => { g.replaceWith(u); if (!hadVB) svg.removeAttribute("viewBox"); });
+    });
+    return () => restore.reverse().forEach((f) => f());
+  }
+  const dlBtn = $("#downloadCardBtn");
+  dlBtn.addEventListener("click", async () => {
+    const card = $("#inviteCard");
+    const label = dlBtn.querySelector("span"), oldTxt = label.textContent;
+    dlBtn.disabled = true; label.textContent = "Preparing…";
+    $$("#invitation .reveal").forEach((el) => el.classList.add("in"));
+    let undo = () => {};
+    try {
+      const h2i = await loadHtmlToImage();
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+      undo = inlineSvgUses(card);
+      const opts = { pixelRatio: Math.min(3, Math.max(2, window.devicePixelRatio || 2)), backgroundColor: "#FAF7F0", cacheBust: true,
+        style: { transform: "none", opacity: "1", margin: "0", boxShadow: "none" } };
+      await h2i.toPng(card, opts); // first pass warms up fonts/images (needed on Safari)
+      const blob = await h2i.toBlob(card, opts);
+      undo(); undo = () => {};
+      const name = `${CONFIG.bride}-${CONFIG.groom}-Wedding-Invitation.png`.replace(/\s+/g, "-");
+      const file = new File([blob], name, { type: "image/png" });
+      const isTouch = matchMedia("(pointer:coarse)").matches;
+      if (isTouch && navigator.canShare && navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file], title: `${CONFIG.bride} & ${CONFIG.groom}` }); return; }
+        catch (e) { if (e && e.name === "AbortError") return; }
+      }
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    } catch (err) {
+      console.error(err);
+      alert("Sorry, the card could not be downloaded. Please try again.");
+    } finally {
+      undo();
+      dlBtn.disabled = false; label.textContent = oldTxt;
+    }
+  });
 
   /* ---------- Background music (never autoplays) ---------- */
   const music = $("#bgMusic"), mBtn = $("#musicBtn");
