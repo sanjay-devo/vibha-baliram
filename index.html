@@ -1517,7 +1517,7 @@ const CONFIG = {
       description: "Women of the family gather sacred earth with songs and prayers for an auspicious start." },
     { title: "Mandap Puja",               date: "2027-02-22", time: "", venue: "home", icon: "fa-om", image: "",
       description: "Prayers are offered to bless the wedding mandap where the sacred vows will take place." },
-    { title: "Departure for Hotel",       date: "2027-02-22", time: "17:00", type: "transfer", from: "home", to: "hotel", icon: "fa-bus",
+    { title: "Departure for Hotel",       date: "2027-02-22", time: "17:00", type: "transfer", from: "home", to: "hotel", icon: "fa-bus", image: "",
       description: "Guests will travel together from the family residence to the wedding hotel in arranged cars and buses." },
     { title: "Tilak",                     date: "2027-02-22", time: "20:00", venue: "hotel", icon: "fa-sun", image: "",
       description: "The sacred tilak ceremony, blessing the groom for the journey ahead." },
@@ -1671,30 +1671,10 @@ const CONFIG = {
   CONFIG.events.forEach((e, i) => {
     const no = String(i + 1).padStart(2, "0");
     const icon = e.icon || "fa-star";
-    if (e.type === "transfer") {
-      curGroup = null; curKey = null;
-      const from = vOf(e.from), to = vOf(e.to);
-      const div = document.createElement("article");
-      div.className = "ev-transfer reveal";
-      div.innerHTML = `
-        <span class="tr-icon" aria-hidden="true"><i class="fa-solid ${esc(icon)}"></i></span>
-        <div>
-          <span class="ev-no">${no} · <i class="fa-solid fa-car-side" aria-hidden="true"></i></span>
-          <h3>${esc(e.title)}</h3>
-          <div class="tr-route">${vTag(e.from, true)}<i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i>${vTag(e.to, true)}</div>
-          <ul class="ev-meta">
-            <li><i class="fa-regular fa-calendar" aria-hidden="true"></i><span>${esc(e.date ? fmtDate(e.date) : "[Date]")}</span></li>
-            <li><i class="fa-regular fa-clock" aria-hidden="true"></i><span>${esc(timeText(e.time))}</span></li>
-          </ul>
-          <p class="desc">${esc(e.description)}</p>
-        </div>
-        <div>${dirBtnHtml(to, "Directions to " + (to.label || "venue"))}</div>`;
-      evWrap.appendChild(div);
-      return;
-    }
-    if (e.venue !== curKey || !curGroup) {
-      curKey = e.venue; inGroup = 0;
-      const v = vOf(e.venue);
+    const isTr = e.type === "transfer", gKey = isTr ? e.from : e.venue;
+    if (gKey !== curKey || !curGroup) {
+      curKey = gKey; inGroup = 0;
+      const v = vOf(gKey);
       const g = document.createElement("div");
       g.className = "ev-group";
       g.innerHTML = `
@@ -1704,23 +1684,24 @@ const CONFIG = {
       evWrap.appendChild(g);
       curGroup = $(".events-grid", g);
     }
-    const v = vOf(e.venue);
+    const v = vOf(gKey), dest = isTr ? vOf(e.to) : v;
     const art = document.createElement("article");
     art.className = "ev reveal" + (inGroup % 3 ? " d" + (inGroup % 3) : "");
     inGroup++;
     art.innerHTML = `
       <div class="ev-img"><img alt="${esc(e.title)}" loading="lazy" width="640" height="360"></div>
       <div class="ev-body">
-        ${vTag(e.venue, true)}
+        ${vTag(gKey, true)}
         <span class="ev-no">${no} · <i class="fa-solid ${esc(icon)}" aria-hidden="true"></i></span>
         <h3>${esc(e.title)}</h3>
         <ul class="ev-meta">
           <li><i class="fa-regular fa-calendar" aria-hidden="true"></i><span>${esc(e.date ? fmtDate(e.date) : "[Date]")}</span></li>
-          <li><i class="fa-regular fa-clock" aria-hidden="true"></i><span>${esc(timeText(e.time, "onwards"))}</span></li>
-          <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>${esc(v.name)}<small>${esc(v.address)}</small></span></li>
+          <li><i class="fa-regular fa-clock" aria-hidden="true"></i><span>${esc(timeText(e.time, isTr ? "" : "onwards"))}</span></li>
+          ${isTr ? `<li><i class="fa-solid fa-route" aria-hidden="true"></i><span>${esc(v.name)} → ${esc(dest.name)}</span></li>`
+                 : `<li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>${esc(v.name)}<small>${esc(v.address)}</small></span></li>`}
         </ul>
         <p class="desc">${esc(e.description)}</p>
-        ${dirBtnHtml(v)}
+        ${dirBtnHtml(dest, isTr ? "Directions to " + (dest.label || "venue") : "")}
       </div>`;
     setImg($("img", art), e.image, e.title, 640, 360);
     curGroup.appendChild(art);
