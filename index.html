@@ -816,12 +816,25 @@ input,select,textarea{font-size:16px!important}  /* stops focus-zoom on Android/
 .dl-petals i.fa-heart{color:#e0303e}
 @keyframes dlBurst{0%{opacity:1;transform:translate(0,0) scale(.3)}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1) rotate(160deg)}}
 @media (prefers-reduced-motion:reduce){.dl-box,.dl-overlay{transition:none}.dl-heart,.dl-line span,.dl-petals i{animation:none}}
+/* --- A4 invitation card: fixed 620x877 design (210:297), scaled to fit the screen --- */
+.card-fit{position:relative;width:100%;max-width:620px;margin:0 auto;aspect-ratio:210/297}
+.card-fit .card{position:absolute;top:0;left:0;width:620px;height:877px;max-width:none;margin:0;
+  display:flex;flex-direction:column;justify-content:center;padding:60px 64px;
+  transform-origin:top left;transform:scale(var(--cs,1))}
+.card-fit .card .corner{width:72px}
+.card-fit .card .shloka{font-size:17px}
+.card-fit .card .lead{font-size:19px;margin:16px 0 6px}
+.card-fit .card .fam{font-size:16px}
+.card-fit .card .names{font-size:74px;margin:12px 0}
+.card-fit .card .when{font-size:14px}
+.card-fit .card .where{font-size:20px}
 @media print{
   @page{margin:12mm}
   body{background:#fff}
   body>*:not(main),main>*:not(#invitation),.invite-actions,#invitation .sec-head{display:none!important}
   #invitation{padding:0;background:#fff}
-  .card{box-shadow:none;max-width:100%;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .card-fit{max-width:620px}
+  .card{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .reveal,.reveal-l,.reveal-r{opacity:1!important;transform:none!important}
 }
 
@@ -1114,7 +1127,8 @@ input,select,textarea{font-size:16px!important}  /* stops focus-zoom on Android/
         <span class="script">with joy</span>
         <h2 id="invTitle"><span class="mask"><span>Our Invitation</span></span></h2>
       </div>
-      <article class="card reveal d1" id="inviteCard">
+      <div class="card-fit reveal d1" id="cardFit">
+      <article class="card" id="inviteCard">
         <svg class="corner tl" aria-hidden="true"><use href="#corner"/></svg>
         <svg class="corner tr" aria-hidden="true"><use href="#corner"/></svg>
         <svg class="corner bl" aria-hidden="true"><use href="#corner"/></svg>
@@ -1132,6 +1146,7 @@ input,select,textarea{font-size:16px!important}  /* stops focus-zoom on Android/
         <p class="where" data-bind="venueName"></p>
         <p class="bless">Your presence is our greatest blessing.</p>
       </article>
+      </div>
       <div class="invite-actions reveal">
         <button class="btn solid" id="downloadCardBtn"><i class="fa-solid fa-download"></i> <span>Download Card</span></button>
       </div>
@@ -1867,6 +1882,14 @@ const CONFIG = {
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   });
 
+  /* ---------- Keep the A4 card scaled to its box ---------- */
+  (() => {
+    const fit = $("#cardFit"), c = $("#inviteCard");
+    const apply = () => c.style.setProperty("--cs", (fit.clientWidth / 620).toFixed(4));
+    apply();
+    if (window.ResizeObserver) new ResizeObserver(apply).observe(fit); else addEventListener("resize", apply);
+  })();
+
   /* ---------- Download invitation card as PNG (exact website look, real progress) ---------- */
   let h2iPromise = null;
   function loadHtmlToImage() {
@@ -2008,8 +2031,9 @@ const CONFIG = {
       const fontEmbedCSS = await buildFontCSS((d, t) => setProg(12 + (t ? d / t : 1) * 38, `Loading beautiful fonts… (${d}/${t})`, 12 + (t ? (d + 1) / t : 1) * 38));
       if (document.fonts && document.fonts.ready) await document.fonts.ready;
       undo = inlineSvgUses(card);
-      const opts = { pixelRatio: Math.min(3, Math.max(2, window.devicePixelRatio || 2)), backgroundColor: "#FAF7F0", fontEmbedCSS,
-        style: { transform: "none", opacity: "1", margin: "0", boxShadow: "none" } };
+      // A4 at 300 DPI: 2480 x 3508 px (card is designed at 620 x 877 CSS px)
+      const opts = { width: 620, height: 877, canvasWidth: 2480, canvasHeight: 3508, pixelRatio: 1, backgroundColor: "#FAF7F0", fontEmbedCSS,
+        style: { transform: "none", opacity: "1", margin: "0", boxShadow: "none", position: "static", top: "0", left: "0" } };
       setProg(52, "Designing your card…", 74);
       await h2i.toCanvas(card, opts); // warm-up pass (Safari needs it for fonts and images)
       setProg(75, "Adding the final touches…", 94);
