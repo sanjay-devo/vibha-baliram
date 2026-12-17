@@ -767,6 +767,9 @@ input,select,textarea{font-size:16px!important}  /* stops focus-zoom on Android/
 .nav-cd .nc-dot{width:7px;height:7px;border-radius:50%;background:var(--love);flex:none;box-shadow:0 0 0 0 rgba(224,48,62,.5);animation:live 1.6s infinite}
 @keyframes live{0%{box-shadow:0 0 0 0 rgba(224,48,62,.55)}70%{box-shadow:0 0 0 7px rgba(224,48,62,0)}100%{box-shadow:0 0 0 0 rgba(224,48,62,0)}}
 @media (max-width:360px){.nav-cd{padding:4px 8px;gap:5px;font-size:10.5px}}
+
+.op-heart{display:inline-flex;align-items:center;vertical-align:middle;padding:0 .2em!important}
+.op-heart i{font-size:.62em;animation:beat 1.4s ease-in-out infinite;filter:drop-shadow(0 4px 8px rgba(224,48,62,.35))}
 </style>
 </head>
 
@@ -850,7 +853,7 @@ input,select,textarea{font-size:16px!important}  /* stops focus-zoom on Android/
       </g>
     </svg>
     <p class="eyebrow">Together With Our Families</p>
-    <h1 id="opTitle" class="script op-names"><span data-bind="bride">Vibha</span><span class="amp">&amp;</span><span data-bind="groom">Baliram</span></h1>
+    <h1 id="opTitle" class="script op-names" aria-label="Vibha and Baliram"><span data-bind="bride">Vibha</span><span class="amp op-heart"><i class="fa-solid fa-heart" aria-hidden="true"></i></span><span data-bind="groom">Baliram</span></h1>
     <p class="op-sub">You Are Invited</p>
     <div class="divider in" aria-hidden="true"><span class="ln"></span><svg><use href="#flower"/></svg><span class="ln"></span></div>
     <p style="margin-top:26px"><button class="btn solid" id="openBtn"><i class="fa-regular fa-envelope-open"></i> Open Invitation</button></p>
