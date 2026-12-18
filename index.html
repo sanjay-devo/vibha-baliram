@@ -542,6 +542,8 @@ body.gp-open{overflow:hidden}
 .up-tabs{display:flex;gap:6px;max-width:1100px;margin:0 auto;padding:0 16px 12px;position:relative}
 .up-tab{position:relative;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1px solid var(--gold-soft);background:var(--white);color:var(--brown);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
 .up-tab i{color:var(--gold)}
+.up-tab .t-sm{display:none}
+@media (max-width:520px){.up-tab .t-lg{display:none}.up-tab .t-sm{display:inline}}
 .up-tab.active{background:var(--brown);border-color:var(--brown);color:var(--ivory)}
 .up-badge{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#C0392B;color:#fff;font-size:10px;letter-spacing:0;display:inline-grid;place-items:center}
 .up-badge.zero{background:var(--gold-soft);color:var(--brown)}
@@ -1603,7 +1605,7 @@ input,select,textarea{font-size:16px!important}  /* stops focus-zoom on Android/
     </div>
     <div class="up-tabs" id="upTabs" hidden>
       <button type="button" class="up-tab active" data-tab="upload"><i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i>Upload</button>
-      <button type="button" class="up-tab" data-tab="pending"><i class="fa-regular fa-clock" aria-hidden="true"></i>Waiting for approval <span class="up-badge zero" id="pdCount">0</span></button>
+      <button type="button" class="up-tab" data-tab="pending"><i class="fa-regular fa-clock" aria-hidden="true"></i><span class="t-lg">Waiting for approval</span><span class="t-sm">Pending</span> <span class="up-badge zero" id="pdCount">0</span></button>
     </div>
   </div>
   <div class="up-body">
