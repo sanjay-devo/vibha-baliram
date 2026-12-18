@@ -539,14 +539,18 @@ body.gp-open{overflow:hidden}
 .up-user img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--gold-soft)}
 .up-out{width:38px;height:38px;border-radius:50%;border:1px solid var(--gold-soft);background:var(--white);color:var(--brown);display:grid;place-items:center;cursor:pointer;transition:background .3s,color .3s}
 .up-out:hover{background:var(--brown);color:var(--ivory)}
-.up-tabs{display:flex;gap:6px;max-width:1100px;margin:0 auto;padding:0 16px 12px;position:relative}
-.up-tab{position:relative;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1px solid var(--gold-soft);background:var(--white);color:var(--brown);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.up-tabs{display:flex;flex-wrap:nowrap;gap:6px;max-width:1100px;margin:0 auto;padding:0 16px 12px;position:relative;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-behavior:smooth}
+.up-tabs::-webkit-scrollbar{display:none}
+.up-tabs[hidden]{display:none}
+.up-tab{position:relative;flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1px solid var(--gold-soft);background:var(--white);color:var(--brown);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
 .up-tab i{color:var(--gold)}
 .up-tab .t-sm{display:none}
-@media (max-width:520px){.up-tab .t-lg{display:none}.up-tab .t-sm{display:inline}}
+@media (max-width:520px){.up-tab .t-lg{display:none}.up-tab .t-sm{display:inline}.up-tab{padding:9px 13px;gap:6px;letter-spacing:.1em}}
 .up-tab.active{background:var(--brown);border-color:var(--brown);color:var(--ivory)}
 .up-badge{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#C0392B;color:#fff;font-size:10px;letter-spacing:0;display:inline-grid;place-items:center}
-.up-badge.zero{background:var(--gold-soft);color:var(--brown)}
+.up-badge.zero,.up-badge.soft{background:var(--gold-soft);color:var(--brown)}
+.up-tab.active .up-badge.soft,.up-tab.active .up-badge.zero{background:rgba(250,247,240,.25);color:var(--ivory)}
+.up-tab.t-ok i{color:#2E7D32}.up-tab.t-no i{color:#C0392B}.up-tab.active i{color:var(--gold)}
 .up-body{max-width:1100px;margin:0 auto;padding:20px 16px calc(70px + env(safe-area-inset-bottom))}
 .up-pane{animation:fadeUp .5s var(--ease) both}
 .up-pane[hidden]{display:none}
@@ -616,6 +620,9 @@ body.gp-open{overflow:hidden}
 .pd{position:relative;background:var(--white);border:1px solid var(--champagne);border-radius:14px;overflow:hidden;box-shadow:0 8px 22px rgba(107,81,67,.08);animation:upPop .45s cubic-bezier(.34,1.56,.64,1) both;transition:opacity .45s,transform .45s var(--ease)}
 .pd.out-ok{opacity:0;transform:translateY(-14px) scale(.92)}
 .pd.out-no{opacity:0;transform:scale(.85) rotate(-3deg)}
+.pd.busy{pointer-events:none}
+.pd.busy .pd-img::after{content:"";position:absolute;inset:0;background:rgba(250,247,240,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Ccircle cx='25' cy='25' r='18' fill='none' stroke='%236B5143' stroke-width='4' stroke-linecap='round' stroke-dasharray='80 40'%3E%3CanimateTransform attributeName='transform' type='rotate' from='0 25 25' to='360 25 25' dur='.8s' repeatCount='indefinite'/%3E%3C/circle%3E%3C/svg%3E") center/36px no-repeat}
+.pd[hidden]{display:none}
 .pd-img{position:relative;aspect-ratio:1;background:var(--champagne);cursor:zoom-in}
 .pd-img img{width:100%;height:100%;object-fit:cover}
 .pd-img .tag{position:absolute;left:8px;top:8px;padding:4px 9px;border-radius:999px;background:rgba(41,35,31,.66);color:var(--ivory);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
@@ -623,19 +630,27 @@ body.gp-open{overflow:hidden}
 .pd-meta img{width:26px;height:26px;border-radius:50%;object-fit:cover;flex:none;background:var(--champagne)}
 .pd-meta span{min-width:0;font-size:12px;color:var(--dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pd-meta small{display:block;color:var(--muted);font-size:10.5px}
-.pd-act{display:flex;gap:6px;padding:10px}
+.pd-act{display:flex;flex-wrap:wrap;gap:6px;padding:10px}
 .pd-act button{flex:1;height:38px;border-radius:10px;border:1px solid var(--gold-soft);background:var(--white);display:grid;place-items:center;cursor:pointer;font-size:15px;transition:background .25s,color .25s,transform .2s}
 .pd-act button:active{transform:scale(.94)}
 .pd-act .ok{color:#2E7D32;border-color:rgba(46,125,50,.35)}
 .pd-act .ok:hover{background:#2E7D32;color:#fff}
 .pd-act .no{color:#C0392B;border-color:rgba(192,57,43,.35)}
 .pd-act .no:hover{background:#C0392B;color:#fff}
-.pd-act .info{flex:1.4;color:var(--brown);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px}
+.pd-act .info{flex:1 1 100%;height:34px;color:var(--brown);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px}
 .pd-act .info:hover{background:var(--brown);color:var(--ivory)}
+.pd-act .back{color:var(--brown)}
+.pd-act .back:hover{background:var(--brown);color:var(--ivory)}
+.pd-act .del{color:#8E2A1F;border-color:rgba(142,42,31,.3);background:#FDF5F3}
+.pd-act .del:hover{background:#8E2A1F;color:#fff}
 .pd-act button[disabled]{opacity:.5;pointer-events:none}
 .pd-empty{text-align:center;padding:40px 10px;color:var(--muted)}
 .pd-empty i{font-size:36px;color:var(--gold);display:block;margin-bottom:10px}
-.pd-bulk{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;color:var(--muted);font-size:13px}
+.pd-bulk{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;color:var(--muted);font-size:13px;min-height:38px}
+.pd-filter{position:relative;margin-left:auto}
+.pd-filter select{height:38px;padding:0 34px 0 14px;border-radius:999px;border:1px solid var(--gold-soft);background:var(--white);color:var(--brown);font:inherit;font-size:12.5px;appearance:none;-webkit-appearance:none;cursor:pointer;max-width:200px}
+.pd-filter select:focus{outline:none;border-color:var(--gold)}
+.pd-filter i{position:absolute;right:13px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:11px;pointer-events:none}
 /* details modal */
 .um{position:fixed;inset:0;z-index:870;display:flex;align-items:flex-end;justify-content:center;background:rgba(41,35,31,.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
 .um.show{opacity:1;visibility:visible}
@@ -659,6 +674,30 @@ body.gp-open{overflow:hidden}
 .um-revoke.restore{border-color:#2E7D32;color:#2E7D32}
 .um-revoke.restore:hover{background:#2E7D32;color:#fff}
 .um-revoke[disabled]{opacity:.5;pointer-events:none}
+.um-revoke[hidden]{display:none}
+.um-st{display:inline-block;padding:2px 10px;border-radius:999px;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.um-st.pending{background:#FFF1D6;color:#9A6B12}.um-st.approved{background:#E2F1E3;color:#2E7D32}.um-st.rejected{background:#F8D7D3;color:#C0392B}
+.um-acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}
+.um-acts[hidden]{display:none}
+.um-acts button{height:58px;border-radius:14px;border:1px solid var(--gold-soft);background:var(--white);color:var(--brown);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;transition:background .25s,color .25s,transform .2s}
+.um-acts button i{font-size:17px}
+.um-acts button:active{transform:scale(.95)}
+.um-acts .ok{color:#2E7D32;border-color:rgba(46,125,50,.35)}.um-acts .ok:hover{background:#2E7D32;color:#fff}
+.um-acts .no{color:#C0392B;border-color:rgba(192,57,43,.35)}.um-acts .no:hover{background:#C0392B;color:#fff}
+.um-acts .back:hover{background:var(--brown);color:var(--ivory)}
+.um-acts .del{color:#8E2A1F;border-color:rgba(142,42,31,.3);background:#FDF5F3}.um-acts .del:hover{background:#8E2A1F;color:#fff}
+.um-acts button[disabled]{opacity:.5;pointer-events:none}
+/* confirm sheet */
+.wc{z-index:875}
+.wc .um-box{text-align:center;padding-top:30px}
+.wc-ic{width:58px;height:58px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font-size:22px;background:var(--champagne);color:var(--brown)}
+.wc-ic.danger{background:#F8D7D3;color:#C0392B}
+.wc h3{font-family:var(--f-head);font-weight:500;font-size:26px;margin:0 0 6px;color:var(--dark)}
+.wc p{color:var(--muted);margin:0 auto 20px;max-width:34ch;font-size:14px}
+.wc-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wc-btns button{height:48px;border-radius:999px;border:1px solid var(--gold-soft);background:var(--white);color:var(--brown);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.wc-btns .go{background:var(--brown);border-color:var(--brown);color:var(--ivory)}
+.wc-btns .go.danger{background:#C0392B;border-color:#C0392B}
 /* toast */
 .wtoast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:880;transform:translate(-50%,30px);opacity:0;visibility:hidden;padding:12px 20px;border-radius:999px;background:var(--dark);color:var(--ivory);font-size:13.5px;box-shadow:0 12px 30px rgba(0,0,0,.25);transition:all .4s var(--ease);max-width:calc(100% - 32px);text-align:center}
 .wtoast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
@@ -1610,6 +1649,8 @@ input,select,textarea{font-size:16px!important}  /* stops focus-zoom on Android/
     <div class="up-tabs" id="upTabs" hidden>
       <button type="button" class="up-tab active" data-tab="upload"><i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i>Upload</button>
       <button type="button" class="up-tab" data-tab="pending"><i class="fa-regular fa-clock" aria-hidden="true"></i><span class="t-lg">Waiting for approval</span><span class="t-sm">Pending</span> <span class="up-badge zero" id="pdCount">0</span></button>
+      <button type="button" class="up-tab t-ok" data-tab="approved"><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Approved <span class="up-badge soft" id="apCount">0</span></button>
+      <button type="button" class="up-tab t-no" data-tab="rejected"><i class="fa-solid fa-ban" aria-hidden="true"></i>Rejected <span class="up-badge soft" id="rjCount">0</span></button>
     </div>
   </div>
   <div class="up-body">
@@ -1647,9 +1688,19 @@ input,select,textarea{font-size:16px!important}  /* stops focus-zoom on Android/
       </div>
     </section>
     <section class="up-pane" id="panePending" hidden>
-      <div class="pd-bulk"><span id="pdText">Photos waiting for approval</span></div>
+      <div class="pd-bulk"><span id="pdText"></span><label class="pd-filter"><select id="pdFilter" aria-label="Filter by category"><option value="">All categories</option></select><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></label></div>
       <div class="pd-grid" id="pdGrid"></div>
-      <div class="pd-empty" id="pdEmpty"><i class="fa-regular fa-circle-check" aria-hidden="true"></i>All caught up. No photos waiting.</div>
+      <div class="pd-empty" id="pdEmpty"><i class="fa-regular fa-circle-check" aria-hidden="true"></i><span>All caught up. No photos waiting.</span></div>
+    </section>
+    <section class="up-pane" id="paneApproved" hidden>
+      <div class="pd-bulk"><span id="apText"></span><label class="pd-filter"><select id="apFilter" aria-label="Filter by category"><option value="">All categories</option></select><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></label></div>
+      <div class="pd-grid" id="apGrid"></div>
+      <div class="pd-empty" id="apEmpty"><i class="fa-regular fa-images" aria-hidden="true"></i><span>No approved photos yet.</span></div>
+    </section>
+    <section class="up-pane" id="paneRejected" hidden>
+      <div class="pd-bulk"><span id="rjText"></span><label class="pd-filter"><select id="rjFilter" aria-label="Filter by category"><option value="">All categories</option></select><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></label></div>
+      <div class="pd-grid" id="rjGrid"></div>
+      <div class="pd-empty" id="rjEmpty"><i class="fa-regular fa-face-smile" aria-hidden="true"></i><span>No rejected photos.</span></div>
     </section>
   </div>
 </div>
@@ -1661,7 +1712,17 @@ input,select,textarea{font-size:16px!important}  /* stops focus-zoom on Android/
     <img class="um-photo" id="umPhoto" alt="Uploaded photo">
     <div class="um-who"><img id="umAv" alt="" referrerpolicy="no-referrer"><div><h3 id="umName"></h3><p id="umEmail"></p></div></div>
     <ul class="um-rows" id="umRows"></ul>
+    <div class="um-acts" id="umActs" hidden></div>
     <button type="button" class="um-revoke" id="umRevoke"><i class="fa-solid fa-user-slash" aria-hidden="true"></i> <span>Revoke access</span></button>
+  </div>
+</div>
+<!-- Confirm sheet (admin) -->
+<div class="um wc" id="wc" role="alertdialog" aria-modal="true" aria-labelledby="wcTitle" aria-hidden="true">
+  <div class="um-box">
+    <div class="wc-ic" id="wcIc"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></div>
+    <h3 id="wcTitle"></h3>
+    <p id="wcText"></p>
+    <div class="wc-btns"><button type="button" id="wcNo">Cancel</button><button type="button" class="go" id="wcGo">OK</button></div>
   </div>
 </div>
 <div class="wtoast" id="wToast" role="status" aria-live="polite"></div>
@@ -2801,7 +2862,7 @@ upBtn.addEventListener("click", () => { if (user && profile) openPanel(); else i
 onAuthStateChanged(auth, async (u) => {
   user = u; profile = null;
   if (profUnsub) { profUnsub(); profUnsub = null; }
-  stopPending();
+  stopLists();
   paintButton();
   if (!u) { closePanel(); return; }
   const uref = ref(db, `${ROOT}/users/${u.uid}`);
@@ -2837,7 +2898,7 @@ function closePanel(fromPop) {
 window.addEventListener("popstate", () => { if (page.classList.contains("show")) closePanel(true); });
 $("#upBack").addEventListener("click", () => closePanel());
 $("#upOut").addEventListener("click", async () => { if (uploading) return; closePanel(); await signOut(auth); toast("Signed out"); });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape" && page.classList.contains("show") && !$("#um").classList.contains("show")) closePanel(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && page.classList.contains("show") && !$("#um").classList.contains("show") && !$("#wc").classList.contains("show")) closePanel(); });
 
 function setupPanel() {
   $("#upAvatar").src = (user && user.photoURL) || AV;
@@ -2845,16 +2906,23 @@ function setupPanel() {
   $("#upTitle").textContent = admin ? "Admin Dashboard" : "Upload Photos";
   $("#upScript").textContent = admin ? "manage" : "share";
   $("#upTabs").hidden = !admin;
-  if (admin) startPending(); else { stopPending(); showTab("upload"); }
+  if (admin) startLists(); else { stopLists(); closeUm(); showTab("upload"); }
   const blocked = isBlocked();
   $("#upBlocked").hidden = !blocked;
   if (blocked) { $("#upForm").hidden = true; $("#upDone").hidden = true; }
   else if ($("#upDone").hidden) $("#upForm").hidden = false;
   $("#upGoText").textContent = admin ? "Upload to gallery" : "Upload for approval";
 }
+const PANES = { upload: "#paneUpload", pending: "#panePending", approved: "#paneApproved", rejected: "#paneRejected" };
 function showTab(t) {
-  $$(".up-tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === t));
-  $("#paneUpload").hidden = t !== "upload"; $("#panePending").hidden = t !== "pending";
+  if (!PANES[t]) t = "upload";
+  $$(".up-tab").forEach((b) => {
+    const on = b.dataset.tab === t;
+    b.classList.toggle("active", on); b.setAttribute("aria-selected", on ? "true" : "false");
+    if (on && b.scrollIntoView) { try { b.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" }); } catch (e) {} }
+  });
+  Object.keys(PANES).forEach((k) => { $(PANES[k]).hidden = k !== t; });
+  if (t !== "upload") page.scrollTo({ top: 0, behavior: "smooth" });
 }
 $$(".up-tab").forEach((b) => b.addEventListener("click", () => showTab(b.dataset.tab)));
 
@@ -2978,98 +3046,221 @@ $("#upGo").addEventListener("click", async () => {
 });
 $("#upMore").addEventListener("click", () => { $("#upDone").hidden = true; $("#upForm").hidden = false; refreshGo(); });
 
-/* ---------- Admin: waiting for approval ---------- */
-let pdUnsub = null;
-const pdGrid = $("#pdGrid");
-const pdCards = new Map();
-function stopPending() { if (pdUnsub) { pdUnsub(); pdUnsub = null; } pdCards.clear(); pdGrid.innerHTML = ""; }
-function startPending() {
-  if (pdUnsub) return;
-  pdUnsub = onValue(query(ref(db, ROOT + "/photos"), orderByChild("status"), equalTo("pending")), (snap) => {
-    const list = [];
-    snap.forEach((ch) => { list.push({ id: ch.key, ...ch.val() }); });
-    list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-    const ids = new Set(list.map((p) => p.id));
-    pdCards.forEach((el, id) => { if (!ids.has(id) && !el.classList.contains("out-ok") && !el.classList.contains("out-no")) { el.remove(); pdCards.delete(id); } });
-    list.forEach((p, i) => { if (!pdCards.has(p.id)) { const el = pdCard(p); el.style.animationDelay = Math.min(i * 50, 500) + "ms"; pdGrid.appendChild(el); pdCards.set(p.id, el); } });
-    const n = list.length;
-    $("#pdCount").textContent = n; $("#pdCount").classList.toggle("zero", !n);
-    $("#pdEmpty").hidden = !!n;
-    $("#pdText").textContent = n ? `${n} ${n === 1 ? "photo" : "photos"} waiting for approval` : "";
-  }, () => { $("#pdText").textContent = "Could not load photos."; });
+/* ---------- Admin: confirm sheet ---------- */
+const wc = $("#wc");
+let wcDone = null;
+function ask({ title, text, ok = "OK", icon = "fa-circle-question", danger = false }) {
+  if (wcDone) wcDone(false);
+  toastEl.classList.remove("show");
+  $("#wcTitle").textContent = title; $("#wcText").textContent = text || "";
+  $("#wcIc").className = "wc-ic" + (danger ? " danger" : ""); $("#wcIc").innerHTML = `<i class="fa-solid ${icon}" aria-hidden="true"></i>`;
+  const go = $("#wcGo"); go.textContent = ok; go.classList.toggle("danger", danger);
+  wc.classList.add("show"); wc.setAttribute("aria-hidden", "false");
+  setTimeout(() => { try { go.focus(); } catch (e) {} }, 60);
+  return new Promise((res) => { wcDone = (v) => { wcDone = null; wc.classList.remove("show"); wc.setAttribute("aria-hidden", "true"); res(v); }; });
 }
-function pdCard(p) {
+$("#wcGo").addEventListener("click", () => wcDone && wcDone(true));
+$("#wcNo").addEventListener("click", () => wcDone && wcDone(false));
+wc.addEventListener("click", (e) => { if (e.target === wc && wcDone) wcDone(false); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && wcDone) { e.stopImmediatePropagation(); wcDone(false); } }, true);
+
+/* ---------- Admin: photo lists (pending / approved / rejected) ---------- */
+const LISTS = {
+  pending: { key: "pd", what: "waiting for approval" },
+  approved: { key: "ap", what: "approved" },
+  rejected: { key: "rj", what: "rejected" }
+};
+Object.values(LISTS).forEach((L) => {
+  L.grid = $(`#${L.key}Grid`); L.count = $(`#${L.key}Count`); L.empty = $(`#${L.key}Empty`); L.text = $(`#${L.key}Text`); L.sel = $(`#${L.key}Filter`);
+  L.cards = new Map(); L.data = []; L.unsub = null; L.loaded = false;
+  CATS.forEach((c) => { const o = document.createElement("option"); o.value = c.id; o.textContent = c.title; L.sel.appendChild(o); });
+  L.sel.addEventListener("change", () => paintList(L));
+});
+const photos = new Map();   /* id -> latest record, from any list */
+const busy = new Set();     /* ids with an action in flight */
+const ACTS = {
+  ok: { icon: "fa-check", label: "Approve" },
+  back: { icon: "fa-rotate-left", label: "To pending" },
+  no: { icon: "fa-xmark", label: "Reject" },
+  del: { icon: "fa-trash-can", label: "Delete" }
+};
+const actsFor = (st) => st === "approved" ? ["back", "no", "del"] : st === "rejected" ? ["ok", "back", "del"] : ["ok", "no", "del"];
+
+function stopLists() {
+  Object.values(LISTS).forEach((L) => { if (L.unsub) { L.unsub(); L.unsub = null; } L.cards.clear(); L.data = []; L.loaded = false; L.grid.innerHTML = ""; });
+  photos.clear(); busy.clear();
+}
+function startLists() {
+  Object.entries(LISTS).forEach(([st, L]) => {
+    if (L.unsub) return;
+    L.text.textContent = "Loading…"; L.empty.hidden = true;
+    L.unsub = onValue(query(ref(db, ROOT + "/photos"), orderByChild("status"), equalTo(st)), (snap) => {
+      const list = [];
+      snap.forEach((ch) => { const v = ch.val(); if (v && v.url) list.push({ id: ch.key, ...v }); });
+      list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      L.data = list; L.loaded = true;
+      list.forEach((p) => photos.set(p.id, p));
+      syncList(st, L);
+      refreshUm();
+    }, () => { L.text.textContent = "Could not load photos."; });
+  });
+}
+function syncList(st, L) {
+  const ids = new Set(L.data.map((p) => p.id));
+  L.cards.forEach((el, id) => {
+    if (ids.has(id)) return;
+    L.cards.delete(id);
+    const next = photos.get(id);
+    el.classList.add(next && next.status === "approved" ? "out-ok" : "out-no");
+    setTimeout(() => el.remove(), 450);
+  });
+  L.data.forEach((p, i) => {
+    let el = L.cards.get(p.id);
+    if (!el) { el = card(p, st); el.style.animationDelay = Math.min(i * 40, 400) + "ms"; L.cards.set(p.id, el); }
+    L.grid.appendChild(el); /* keeps newest first */
+  });
+  paintList(L);
+}
+function paintList(L) {
+  const f = L.sel.value, n = L.data.length;
+  let shown = 0;
+  L.data.forEach((p) => { const el = L.cards.get(p.id); if (!el) return; const on = !f || p.category === f; el.hidden = !on; if (on) shown++; });
+  L.count.textContent = n;
+  if (L === LISTS.pending) L.count.classList.toggle("zero", !n);
+  if (!L.loaded) return;
+  L.empty.hidden = !!shown;
+  if (f && n && !shown) $("span", L.empty).textContent = `No ${L.what} photos in ${catTitle(f)}.`;
+  else $("span", L.empty).textContent = L === LISTS.pending ? "All caught up. No photos waiting." : L === LISTS.approved ? "No approved photos yet." : "No rejected photos.";
+  const k = f ? shown : n;
+  L.text.textContent = k ? `${k} ${k === 1 ? "photo" : "photos"} ${L.what}` : "";
+}
+function card(p, st) {
   const d = document.createElement("article");
-  d.className = "pd";
+  d.className = "pd"; d.dataset.id = p.id;
+  const btns = actsFor(st).map((a) => `<button type="button" class="${a}" data-act="${a}" aria-label="${ACTS[a].label}" title="${ACTS[a].label}"><i class="fa-solid ${ACTS[a].icon}"></i></button>`).join("");
   d.innerHTML = `<div class="pd-img"><img alt="" loading="lazy" src="${esc(p.url)}"><span class="tag">${esc(catTitle(p.category))}</span></div>
     <div class="pd-meta"><img alt="" referrerpolicy="no-referrer" src="${esc(p.userPhoto || AV)}"><span>${esc(p.name || "Guest")}<small>${esc(fmtWhen(p.createdAt))}</small></span></div>
-    <div class="pd-act"><button type="button" class="ok" aria-label="Approve" title="Approve"><i class="fa-solid fa-check"></i></button><button type="button" class="no" aria-label="Reject" title="Reject"><i class="fa-solid fa-xmark"></i></button><button type="button" class="info">Details</button></div>`;
-  const btns = $$("button", d);
-  const lock = (v) => btns.forEach((b) => b.disabled = v);
-  $(".ok", d).addEventListener("click", async () => {
-    lock(true);
-    try {
-      await update(ref(db, `${ROOT}/photos/${p.id}`), { status: "approved", approvedAt: serverTimestamp(), approvedBy: user.uid });
-      d.classList.add("out-ok"); setTimeout(() => { d.remove(); pdCards.delete(p.id); }, 450); toast("Approved. It is now in the gallery.");
-    } catch (e) { lock(false); toast("Could not approve. Try again."); }
-  });
-  $(".no", d).addEventListener("click", async () => {
-    if (!confirm("Reject and delete this photo?")) return;
-    lock(true);
-    try {
-      try { if (p.path) await deleteObject(sRef(storage, p.path)); } catch (e) {}
-      await remove(ref(db, `${ROOT}/photos/${p.id}`));
-      d.classList.add("out-no"); setTimeout(() => { d.remove(); pdCards.delete(p.id); }, 450); toast("Photo rejected");
-    } catch (e) { lock(false); toast("Could not reject. Try again."); }
-  });
-  const openInfo = () => details(p);
+    <div class="pd-act">${btns}<button type="button" class="info">Details</button></div>`;
+  $$("[data-act]", d).forEach((b) => b.addEventListener("click", () => act(b.dataset.act, p.id)));
+  const openInfo = () => details(photos.get(p.id) || p);
   $(".info", d).addEventListener("click", openInfo);
   $(".pd-img", d).addEventListener("click", openInfo);
   return d;
 }
+function setBusy(id, v) {
+  if (v) busy.add(id); else busy.delete(id);
+  Object.values(LISTS).forEach((L) => { const el = L.cards.get(id); if (el) { el.classList.toggle("busy", v); $$("button", el).forEach((b) => b.disabled = v); } });
+  if (umPhotoId === id) $$("#umActs button").forEach((b) => b.disabled = v);
+}
+async function act(a, id) {
+  const p = photos.get(id);
+  if (!p || busy.has(id) || !user || !isAdmin()) return;
+  if (a === "del") {
+    const yes = await ask({ title: "Delete this photo?", text: "It will be removed from the gallery, the database and storage. This cannot be undone.", ok: "Delete", icon: "fa-trash-can", danger: true });
+    if (!yes) return;
+    setBusy(id, true);
+    try {
+      if (p.path) {
+        try { await deleteObject(sRef(storage, p.path)); }
+        catch (e) { if (!e || e.code !== "storage/object-not-found") throw e; }
+      }
+      await remove(ref(db, `${ROOT}/photos/${id}`));
+      photos.delete(id);
+      if (umPhotoId === id) closeUm();
+      toast("Photo deleted permanently");
+    } catch (e) { toast("Could not delete. Check your internet and try again."); }
+    setBusy(id, false);
+    return;
+  }
+  if (a === "no" && p.status === "approved") {
+    const yes = await ask({ title: "Reject this photo?", text: "It will be removed from the public gallery and moved to Rejected. You can approve it again later.", ok: "Reject", icon: "fa-xmark", danger: true });
+    if (!yes) return;
+  }
+  const to = a === "ok" ? "approved" : a === "no" ? "rejected" : "pending";
+  if (p.status === to) return;
+  const now = serverTimestamp();
+  const patch = { status: to, statusAt: now, statusBy: user.uid };
+  if (to === "approved") { patch.approvedAt = now; patch.approvedBy = user.uid; }
+  if (to === "rejected") { patch.rejectedAt = now; patch.rejectedBy = user.uid; }
+  setBusy(id, true);
+  try {
+    await update(ref(db, `${ROOT}/photos/${id}`), patch);
+    if (umPhotoId === id) closeUm();
+    toast(to === "approved" ? "Approved. It is now in the gallery." : to === "rejected" ? "Rejected. Moved to Rejected." : "Moved back to Pending");
+  } catch (e) { toast("Could not update. Check your internet and try again."); }
+  setBusy(id, false);
+}
 
-/* ---------- Admin: uploader details + revoke ---------- */
+/* ---------- Admin: photo details + uploader access ---------- */
 const um = $("#um");
-let umUser = null;
-function closeUm() { um.classList.remove("show"); um.setAttribute("aria-hidden", "true"); }
+let umUser = null, umPhotoId = null, umReq = 0;
+function closeUm() { um.classList.remove("show"); um.setAttribute("aria-hidden", "true"); umPhotoId = null; }
 $("#umX").addEventListener("click", closeUm);
 um.addEventListener("click", (e) => { if (e.target === um) closeUm(); });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape" && um.classList.contains("show")) closeUm(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && um.classList.contains("show") && !wc.classList.contains("show")) closeUm(); });
+const ST_LABEL = { pending: "Pending", approved: "Approved", rejected: "Rejected" };
+function paintActs(p) {
+  const box = $("#umActs");
+  const st = ST_LABEL[p.status] ? p.status : "pending";
+  box.innerHTML = actsFor(st).map((a) => `<button type="button" class="${a}" data-act="${a}"><i class="fa-solid ${ACTS[a].icon}" aria-hidden="true"></i>${ACTS[a].label}</button>`).join("");
+  $$("button", box).forEach((b) => { b.disabled = busy.has(p.id); b.addEventListener("click", () => act(b.dataset.act, p.id)); });
+  box.hidden = false;
+  const stLi = $("#umSt"); if (stLi) stLi.innerHTML = `<span class="um-st ${st}">${ST_LABEL[st]}</span>`;
+}
+function refreshUm() {
+  if (!umPhotoId || !um.classList.contains("show")) return;
+  const p = photos.get(umPhotoId);
+  if (!p) return;
+  const live = Object.values(LISTS).some((L) => L.data.some((x) => x.id === umPhotoId));
+  if (!live) { closeUm(); return; }
+  paintActs(p);
+}
 async function details(p) {
+  if (!p) return;
+  const req = ++umReq;
+  umPhotoId = p.id;
   $("#umPhoto").src = p.url;
   $("#umAv").src = p.userPhoto || AV; $("#umName").textContent = p.name || "Guest"; $("#umEmail").textContent = p.email || "";
   $("#umRows").innerHTML = "<li><span>Loading…</span><b></b></li>";
+  $("#umActs").hidden = true; umUser = null; paintRevoke();
+  toastEl.classList.remove("show");
   um.classList.add("show"); um.setAttribute("aria-hidden", "false");
   let u = {};
   try { const s = await get(ref(db, `${ROOT}/users/${p.uid}`)); u = s.val() || {}; } catch (e) {}
+  if (req !== umReq || umPhotoId !== p.id) return;
   umUser = { uid: p.uid, ...u };
   if (u.photo) $("#umAv").src = u.photo;
   if (u.name) $("#umName").textContent = u.name;
   if (u.email) $("#umEmail").textContent = u.email;
   const role = u.blocked ? `<span class="um-role blocked">Blocked</span>` : `<span class="um-role">${esc(u.role || "user")}</span>`;
   $("#umRows").innerHTML = `
+    <li><span>Status</span><b id="umSt"></b></li>
     <li><span>Registered</span><b>${esc(fmtWhen(u.createdAt))}</b></li>
     <li><span>Last login</span><b>${esc(fmtWhen(u.lastLogin))}</b></li>
     <li><span>Photo uploaded</span><b>${esc(fmtWhen(p.createdAt))}</b></li>
     <li><span>Category</span><b>${esc(catTitle(p.category))}</b></li>
-    <li><span>Access</span><b>${role}</b></li>`;
+    <li><span>Access</span><b id="umAccess">${role}</b></li>`;
+  paintActs(photos.get(p.id) || p);
   paintRevoke();
 }
 function paintRevoke() {
   const b = $("#umRevoke"), blocked = !!(umUser && umUser.blocked);
   b.classList.toggle("restore", blocked);
   b.innerHTML = blocked ? '<i class="fa-solid fa-user-check" aria-hidden="true"></i> <span>Restore access</span>' : '<i class="fa-solid fa-user-slash" aria-hidden="true"></i> <span>Revoke access</span>';
-  b.disabled = !umUser || umUser.role === "admin" || (user && umUser.uid === user.uid);
+  const self = !!(umUser && user && umUser.uid === user.uid);
+  b.hidden = !!umUser && (umUser.role === "admin" || self);
+  b.disabled = !umUser || umUser.role === "admin" || self;
 }
 $("#umRevoke").addEventListener("click", async () => {
   if (!umUser) return;
-  const block = !umUser.blocked;
-  if (block && !confirm(`Revoke upload access for ${umUser.name || "this user"}?`)) return;
+  const target = umUser, block = !target.blocked;
+  if (block && !(await ask({ title: "Revoke access?", text: `${target.name || "This user"} will no longer be able to upload photos.`, ok: "Revoke", icon: "fa-user-slash", danger: true }))) return;
+  if (umUser !== target) return;
   $("#umRevoke").disabled = true;
   try {
-    await update(ref(db, `${ROOT}/users/${umUser.uid}`), { blocked: block, blockedAt: block ? serverTimestamp() : null, blockedBy: block ? user.uid : null });
-    umUser.blocked = block; toast(block ? "Access revoked" : "Access restored");
-    const li = $$("#umRows li").pop(); if (li) $("b", li).innerHTML = block ? '<span class="um-role blocked">Blocked</span>' : `<span class="um-role">${esc(umUser.role || "user")}</span>`;
+    await update(ref(db, `${ROOT}/users/${target.uid}`), { blocked: block, blockedAt: block ? serverTimestamp() : null, blockedBy: block ? user.uid : null });
+    target.blocked = block; toast(block ? "Access revoked" : "Access restored");
+    const acc = $("#umAccess"); if (acc && umUser === target) acc.innerHTML = block ? '<span class="um-role blocked">Blocked</span>' : `<span class="um-role">${esc(target.role || "user")}</span>`;
   } catch (e) { toast("Could not update access."); }
   paintRevoke();
 });
