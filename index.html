@@ -370,15 +370,18 @@ section{position:relative;padding:var(--sec) 0}
 @media (min-width:1000px){.events-grid{display:flex;flex-wrap:wrap;justify-content:center}.ev{flex:0 0 calc((100% - 44px) / 3)}}
 @media (min-width:640px) and (max-width:999px){.ev:last-child:nth-child(odd){grid-column:1/-1;max-width:calc(50% - 11px);justify-self:center;width:100%}}
 
-/* --- Wedding-day journey (timeline) --- */
-.journey{list-style:none;display:grid;grid-template-columns:1fr;gap:0;position:relative;max-width:980px;margin:0 auto clamp(40px,8vw,70px)}
-.jr-step{position:relative;display:grid;grid-template-columns:54px 1fr;gap:14px;padding-bottom:26px}
+/* --- Wedding timeline (all events) --- */
+.journey{list-style:none;display:grid;grid-template-columns:1fr;gap:0;position:relative;max-width:1040px;margin:0 auto clamp(40px,8vw,70px);padding:0}
+.jr-step{position:relative;display:grid;grid-template-columns:54px 1fr;gap:14px;padding-bottom:30px}
 .jr-step:last-child{padding-bottom:0}
 .jr-step::before{content:"";position:absolute;left:26px;top:54px;bottom:0;width:1px;background:linear-gradient(var(--gold),var(--gold-soft))}
 .jr-step:last-child::before{display:none}
-.jr-dot{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--white);border:1px solid var(--gold);color:var(--gold);font-size:19px;position:relative;z-index:1;box-shadow:0 0 0 6px var(--ivory)}
+.jr-dot{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--white);border:1px solid var(--gold);color:var(--gold);font-size:19px;position:relative;z-index:1;box-shadow:0 0 0 6px var(--ivory);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
 .jr-step.hotel .jr-dot{background:var(--brown);border-color:var(--brown);color:var(--ivory)}
-.jr-body{padding-top:4px}
+.jr-step.transfer .jr-dot{background:var(--champagne);border-color:var(--gold);color:var(--brown)}
+.jr-side{display:none}
+.jr-body{padding-top:4px;min-width:0}
+.jr-date{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--brown);margin-bottom:2px}
 .jr-time{font-family:var(--f-edit);font-style:italic;color:var(--gold);font-size:15px}
 .jr-body h3{font-family:var(--f-head);font-weight:500;font-size:clamp(22px,5.6vw,27px);line-height:1.15;margin:2px 0 4px}
 .jr-body p{color:var(--muted);font-size:.92em;margin:0}
@@ -386,13 +389,34 @@ section{position:relative;padding:var(--sec) 0}
 .jr-place i{color:var(--gold);margin-top:4px;font-size:12px}
 .jr-place small{display:block;color:var(--muted)}
 .jr-body .btn{margin-top:10px}
-@media (min-width:860px){
-  .journey{grid-template-columns:repeat(3,1fr);gap:22px}
-  .jr-step{grid-template-columns:1fr;justify-items:center;text-align:center;padding-bottom:0}
-  .jr-step::before{left:calc(50% + 34px);right:calc(-50% - 22px + 34px);top:27px;bottom:auto;width:auto;height:1px;background:var(--gold)}
-  .jr-step:last-child::before{display:none}
-  .jr-place{justify-content:center;text-align:left}
+@media (min-width:900px){
+  .journey::before{content:"";position:absolute;left:50%;top:10px;bottom:10px;width:2px;margin-left:-1px;background:linear-gradient(var(--gold-soft),var(--gold) 15%,var(--gold) 85%,var(--gold-soft));transform:scaleY(0);transform-origin:top;transition:transform 2.2s var(--ease)}
+  .journey.in::before{transform:scaleY(1)}
+  .jr-step{grid-template-columns:1fr 84px 1fr;column-gap:40px;align-items:center;padding-bottom:54px}
+  .jr-step::before{display:none}
+  .jr-step.reveal{opacity:1;transform:none}
+  .jr-dot{grid-column:2;grid-row:1;width:84px;height:84px;font-size:28px;margin:0 auto;box-shadow:0 0 0 10px var(--ivory),0 10px 26px rgba(107,81,67,.16);transform:scale(.4);opacity:0;transition:transform .7s cubic-bezier(.34,1.56,.64,1) .15s,opacity .5s ease .15s,box-shadow .4s}
+  .jr-step.in .jr-dot{transform:scale(1);opacity:1}
+  .jr-step.in:hover .jr-dot{transform:scale(1.08);box-shadow:0 0 0 10px var(--ivory),0 0 0 11px var(--gold-soft),0 14px 30px rgba(107,81,67,.22)}
+  .jr-body{grid-row:1;position:relative;background:var(--white);border:1px solid var(--champagne);border-radius:var(--radius);padding:24px 28px;box-shadow:0 12px 34px rgba(107,81,67,.08);opacity:0;transition:opacity .9s var(--ease) .25s,transform .9s var(--ease) .25s,box-shadow .4s,border-color .4s}
+  .jr-body::after{content:"";position:absolute;top:50%;width:14px;height:14px;margin-top:-7px;background:var(--white);border:1px solid var(--champagne);transform:rotate(45deg)}
+  .jr-step:hover .jr-body{box-shadow:0 18px 44px rgba(107,81,67,.14);border-color:var(--gold-soft)}
+  .jr-side{display:block;grid-row:1;opacity:0;transition:opacity .9s var(--ease) .35s,transform .9s var(--ease) .35s}
+  .jr-side .day{display:block;font-family:var(--f-head);font-size:64px;line-height:.9;color:var(--gold)}
+  .jr-side .mon{display:block;font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:700;color:var(--brown);margin-top:8px}
+  .jr-side .wd{display:block;font-family:var(--f-edit);font-style:italic;color:var(--muted);font-size:15px;margin-top:4px}
+  .jr-step .jr-date{display:none}
+  .jr-step.in .jr-body,.jr-step.in .jr-side{opacity:1;transform:none}
+  .jr-step:nth-child(odd) .jr-body{grid-column:3;transform:translateX(40px)}
+  .jr-step:nth-child(odd) .jr-body::after{left:-8px;border-right:0;border-top:0}
+  .jr-step:nth-child(odd) .jr-side{grid-column:1;text-align:right;transform:translateX(-30px)}
+  .jr-step:nth-child(even) .jr-body{grid-column:1;text-align:right;transform:translateX(-40px)}
+  .jr-step:nth-child(even) .jr-body::after{right:-8px;border-left:0;border-bottom:0}
+  .jr-step:nth-child(even) .jr-side{grid-column:3;text-align:left;transform:translateX(30px)}
+  .jr-step:nth-child(even) .jr-place{justify-content:flex-end;text-align:left}
+  .jr-body h3{font-size:30px}
 }
+@media (prefers-reduced-motion:reduce){.journey::before{transform:none!important;transition:none}.jr-dot,.jr-body,.jr-side{opacity:1!important;transform:none!important;transition:none!important}}
 /* --- Venue groups & labels --- */
 .ev-group+.ev-group,.ev-transfer+.ev-group{margin-top:clamp(30px,6vw,46px)}
 .ev-group-head{display:flex;align-items:center;gap:14px;margin-bottom:20px}
@@ -1169,8 +1193,7 @@ input,select,textarea{font-size:16px!important}  /* stops focus-zoom on Android/
         <div class="divider" aria-hidden="true"><span class="ln"></span><svg><use href="#flower"/></svg><span class="ln"></span></div>
         <p data-bind="eventsIntro"></p>
       </div>
-      <ol class="journey" id="journey" aria-label="Wedding-day journey"></ol>
-      <div id="eventsGrid"></div>
+      <ol class="journey" id="journey" aria-label="Wedding timeline"></ol>
     </div>
   </section>
 
@@ -1498,33 +1521,22 @@ const CONFIG = {
     }
   },
 
-  eventsIntro: "Traditional ceremonies at the family residence, followed by the wedding celebrations at the hotel. We would love for you to join us.",
+  eventsIntro: "From Haldi at home to the wedding at the hotel, here is how the celebrations unfold. We would love for you to join us.",
 
-  /* Wedding-day timeline shown at the top of the Events section. */
+  /* Wedding timeline: the only list of events on the website (the Hindi card has its own list in cardHi).
+     date "YYYY-MM-DD"; time "HH:MM" or label (e.g. "Afternoon"); venue = "home" | "hotel";
+     transfer steps use from/to. icon = Font Awesome name. */
   journey: [
-    { title: "Home Ceremonies",     time: "",      venue: "home",  icon: "fa-house-chimney",
-      note: "Mati Mangala and Mandap Puja with the family" },
-    { title: "Departure for Hotel", time: "17:00", from: "home", to: "hotel", icon: "fa-bus",
-      note: "Arranged cars and buses for all guests" },
-    { title: "Tilak & Wedding at Hotel", time: "17:00", venue: "hotel", icon: "fa-hotel",
-      note: "Tilak and Wedding, both at 5:00 PM" }
-  ],
-
-  /* Events: venue = "home" | "hotel". type "transfer" shows the departure banner (from -> to).
-     time "" = placeholder. image "" = placeholder. icon = Font Awesome name (optional). */
-  events: [
-    { title: "Mati Mangala Ceremony",     date: "2027-02-20", time: "", venue: "home", icon: "fa-seedling", image: "",
-      description: "Women of the family gather sacred earth with songs and prayers for an auspicious start." },
-    { title: "Mandap Puja",               date: "2027-02-22", time: "", venue: "home", icon: "fa-om", image: "",
-      description: "Prayers are offered to bless the wedding mandap where the sacred vows will take place." },
-    { title: "Departure for Hotel",       date: "2027-02-22", time: "17:00", type: "transfer", from: "home", to: "hotel", icon: "fa-bus", image: "",
-      description: "Guests will travel together from the family residence to the wedding hotel in arranged cars and buses." },
-    { title: "Tilak",                     date: "2027-02-22", time: "17:00", venue: "hotel", icon: "fa-sun", image: "",
-      description: "The sacred tilak ceremony, blessing the groom for the journey ahead." },
-    { title: "Wedding",                   date: "2027-02-22", time: "17:00", venue: "hotel", icon: "fa-ring", image: "",
-      description: "A warm Baraat Welcome, followed by the sacred pheras as Vibha and Baliram take their seven vows." },
-    { title: "Bride's Farewell (Vidaai)", date: "2027-02-22", time: "", venue: "hotel", icon: "fa-heart", image: "",
-      description: "An emotional farewell as the bride leaves with love and blessings for her new home." }
+    { date: "2027-02-20", title: "Haldi & Mati Mangal", venue: "home", icon: "fa-seedling",
+      note: "Haldi and Mati Mangal ceremonies with the family" },
+    { date: "2027-02-21", label: "Afternoon", title: "Pritibhoj", icon: "fa-utensils",
+      note: "A grand lunch feast for family and guests" },
+    { date: "2027-02-22", time: "17:00", title: "Departure for Hotel", from: "home", to: "hotel", icon: "fa-bus",
+      note: "Buses and cars arranged for all guests" },
+    { date: "2027-02-22", label: "Evening", title: "Tilak & Wedding", venue: "hotel", icon: "fa-ring",
+      note: "Tilak ceremony, followed by the wedding rituals" },
+    { date: "2027-02-23", title: "Vidaai", venue: "hotel", icon: "fa-heart",
+      note: "Bride's farewell with love and blessings" }
   ],
 
   /* Gallery: replace src with real photo URLs. ratio is only used for the placeholder shape. */
@@ -1642,70 +1654,44 @@ const CONFIG = {
   };
   const timeText = (t, suffix) => /^\d{2}:\d{2}$/.test(t || "") ? fmtTime(t) + (suffix ? " " + suffix : "") : "[Time]";
 
-  /* Timeline */
+  /* Timeline (all events) */
   const jr = $("#journey");
-  CONFIG.journey.forEach((j, i) => {
+  const dParts = (d) => {
+    const dt = toDate(d, "12:00");
+    if (!dt) return null;
+    const f = (o) => dt.toLocaleDateString("en-IN", Object.assign({ timeZone: "Asia/Kolkata" }, o));
+    return { day: f({ day: "numeric" }), mon: f({ month: "long" }) + " " + f({ year: "numeric" }), wd: f({ weekday: "long" }), short: f({ weekday: "short", day: "numeric", month: "short", year: "numeric" }) };
+  };
+  CONFIG.journey.forEach((j) => {
     const li = document.createElement("li");
-    li.className = "jr-step reveal" + (i ? " d" + Math.min(i, 3) : "") + (j.venue ? " " + j.venue : "");
+    const kind = j.from && j.to ? "transfer" : (j.venue || "");
+    li.className = "jr-step reveal" + (kind ? " " + kind : "");
+    const dp = j.date ? dParts(j.date) : null;
     let place = "";
     if (j.venue) {
       const v = vOf(j.venue);
       place = `<div class="jr-place"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>${esc(v.name)}<small>${esc(v.address)}</small></span></div>${dirBtnHtml(v)}`;
     } else if (j.from && j.to) {
-      place = `<div class="jr-place"><i class="fa-solid fa-route" aria-hidden="true"></i><span>${esc(vOf(j.from).label)} → ${esc(vOf(j.to).label)}</span></div>`;
+      const to = vOf(j.to);
+      place = `<div class="jr-place"><i class="fa-solid fa-route" aria-hidden="true"></i><span>${esc(vOf(j.from).label)} → ${esc(to.label)}</span></div>${dirBtnHtml(to, "Directions to " + (to.label || "hotel"))}`;
     }
+    const when = j.time ? timeText(j.time) : (j.label || "");
     li.innerHTML = `
+      <div class="jr-side" aria-hidden="true">${dp ? `<span class="day">${esc(dp.day)}</span><span class="mon">${esc(dp.mon)}</span><span class="wd">${esc(dp.wd)}</span>` : ""}</div>
       <span class="jr-dot"><i class="fa-solid ${esc(j.icon || "fa-circle")}" aria-hidden="true"></i></span>
       <div class="jr-body">
-        <span class="jr-time">${esc(j.time ? timeText(j.time) : (j.venue ? vOf(j.venue).label : ""))}</span>
+        ${dp ? `<span class="jr-date">${esc(dp.short)}</span>` : ""}
+        ${when ? `<span class="jr-time">${esc(when)}</span>` : ""}
         <h3>${esc(j.title)}</h3>
         <p>${esc(j.note || "")}</p>
         ${place}
       </div>`;
     jr.appendChild(li);
   });
-
-  /* Event cards, grouped by consecutive venue */
-  const evWrap = $("#eventsGrid");
-  let curGroup = null, curKey = null, inGroup = 0;
-  CONFIG.events.forEach((e, i) => {
-    const no = String(i + 1).padStart(2, "0");
-    const icon = e.icon || "fa-star";
-    const isTr = e.type === "transfer", gKey = isTr ? e.from : e.venue;
-    if (gKey !== curKey || !curGroup) {
-      curKey = gKey; inGroup = 0;
-      const v = vOf(gKey);
-      const g = document.createElement("div");
-      g.className = "ev-group";
-      g.innerHTML = `
-        <div class="ev-group-head reveal"><span class="ln"></span>${vTag(e.venue)}<span class="ln"></span></div>
-        <p class="ev-group-name reveal">${esc(v.name)}<small>${esc(v.address)}</small></p>
-        <div class="events-grid"></div>`;
-      evWrap.appendChild(g);
-      curGroup = $(".events-grid", g);
-    }
-    const v = vOf(gKey), dest = isTr ? vOf(e.to) : v;
-    const art = document.createElement("article");
-    art.className = "ev reveal" + (inGroup % 3 ? " d" + (inGroup % 3) : "");
-    inGroup++;
-    art.innerHTML = `
-      <div class="ev-img"><img alt="${esc(e.title)}" loading="lazy" width="640" height="360"></div>
-      <div class="ev-body">
-        ${vTag(gKey, true)}
-        <span class="ev-no">${no} · <i class="fa-solid ${esc(icon)}" aria-hidden="true"></i></span>
-        <h3>${esc(e.title)}</h3>
-        <ul class="ev-meta">
-          <li><i class="fa-regular fa-calendar" aria-hidden="true"></i><span>${esc(e.date ? fmtDate(e.date) : "[Date]")}</span></li>
-          <li><i class="fa-regular fa-clock" aria-hidden="true"></i><span>${esc(timeText(e.time, isTr ? "" : "onwards"))}</span></li>
-          ${isTr ? `<li><i class="fa-solid fa-route" aria-hidden="true"></i><span>${esc(v.name)} → ${esc(dest.name)}</span></li>`
-                 : `<li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>${esc(v.name)}<small>${esc(v.address)}</small></span></li>`}
-        </ul>
-        <p class="desc">${esc(e.description)}</p>
-        ${dirBtnHtml(dest, isTr ? "Directions to " + (dest.label || "hotel") : "")}
-      </div>`;
-    setImg($("img", art), e.image, e.title, 640, 360);
-    curGroup.appendChild(art);
-  });
+  if ("IntersectionObserver" in window) {
+    const jo = new IntersectionObserver((en) => { if (en[0].isIntersecting) { jr.classList.add("in"); jo.disconnect(); } }, { threshold: 0.05 });
+    jo.observe(jr);
+  } else jr.classList.add("in");
 
   /* ---------- Gallery ---------- */
   const gGrid = $("#galleryGrid");
