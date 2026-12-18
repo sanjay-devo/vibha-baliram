@@ -1317,16 +1317,11 @@ input,select,textarea{font-size:16px!important}  /* stops focus-zoom on Android/
                 <input id="gName" name="name" autocomplete="name" required placeholder="Enter your full name">
                 <p class="err" id="errName"></p>
               </div></div>
-              <div class="form-row two">
+              <div class="form-row">
                 <div class="field">
                   <label for="gPhone">Mobile Number</label>
                   <input id="gPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="10-digit mobile">
                   <p class="err" id="errPhone"></p>
-                </div>
-                <div class="field">
-                  <label for="gEmail">Email Address</label>
-                  <input id="gEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Enter your email">
-                  <p class="err" id="errEmail"></p>
                 </div>
               </div>
               <fieldset class="field form-row">
@@ -2196,19 +2191,17 @@ const CONFIG = {
   const form = $("#rsvpForm"), status = $("#formStatus");
   const rsvpData = () => ({
     name: $("#gName").value.trim(), phone: $("#gPhone").value.trim(),
-    email: $("#gEmail").value.trim(), guests: (form.querySelector("input[name=guests]:checked") || {}).value || "1",
+    guests: (form.querySelector("input[name=guests]:checked") || {}).value || "1",
     attending: (form.querySelector("input[name=attending]:checked") || {}).value || ""
   });
   function validate() {
     const nameOk = !!$("#gName").value.trim();
-    const phone = $("#gPhone").value.trim(), email = $("#gEmail").value.trim();
+    const phone = $("#gPhone").value.trim();
     const phoneOk = !phone || /^[6-9]\d{9}$/.test(phone);
-    const emailOk = !email || $("#gEmail").checkValidity();
     $("#errName").textContent = nameOk ? "" : "Please enter your full name.";
     $("#errPhone").textContent = phoneOk ? "" : "Enter a valid 10-digit Indian mobile number.";
-    $("#errEmail").textContent = emailOk ? "" : "Enter a valid email address.";
-    if (!nameOk) $("#gName").focus(); else if (!phoneOk) $("#gPhone").focus(); else if (!emailOk) $("#gEmail").focus();
-    return nameOk && phoneOk && emailOk;
+    if (!nameOk) $("#gName").focus(); else if (!phoneOk) $("#gPhone").focus();
+    return nameOk && phoneOk;
   }
   /* Step 1: attending? -> reveal form only on Yes */
   const fieldsBox = $("#rsvpFields"), declineMsg = $("#declineMsg"), sBtn = $("#rsvpSubmit");
@@ -2262,12 +2255,12 @@ const CONFIG = {
         setTimeout(() => {
           form.classList.add("submitted"); $("#thanksCard").hidden = false; resetBtn();
           $("#approval").scrollIntoView({ behavior: "smooth", block: "start" });
-          form.querySelectorAll("#gName,#gPhone,#gEmail").forEach(i => i.value = ""); $("#gc1").checked = true;
+          form.querySelectorAll("#gName,#gPhone").forEach(i => i.value = ""); $("#gc1").checked = true;
         }, 1300);
       } else {
         /* No storage set up: send the RSVP through WhatsApp instead */
         const msg = "Wedding Reply – Vibha & Baliram\nName: " + d.name + "\nAttending: Yes\nGuests: " + d.guests +
-          (d.phone ? "\nMobile: " + d.phone : "") + (d.email ? "\nEmail: " + d.email : "");
+          (d.phone ? "\nMobile: " + d.phone : "");
         const num = String(CONFIG.whatsappNumber || "").replace(/\D/g, "");
         await wait(1000);
         sBtn.classList.remove("loading"); sBtn.classList.add("done"); sparkles();
