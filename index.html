@@ -1677,11 +1677,10 @@ const CONFIG = {
     }
     const when = j.time ? timeText(j.time) : (j.label || "");
     li.innerHTML = `
-      <div class="jr-side" aria-hidden="true">${dp ? `<span class="day">${esc(dp.day)}</span><span class="mon">${esc(dp.mon)}</span><span class="wd">${esc(dp.wd)}</span>` : ""}</div>
+      <div class="jr-side" aria-hidden="true">${dp ? `<span class="day">${esc(dp.day)}</span><span class="mon">${esc(dp.mon)}</span><span class="wd">${esc(dp.wd)}${when ? " (" + esc(when) + ")" : ""}</span>` : ""}</div>
       <span class="jr-dot"><i class="fa-solid ${esc(j.icon || "fa-circle")}" aria-hidden="true"></i></span>
       <div class="jr-body">
-        ${dp ? `<span class="jr-date">${esc(dp.short)}</span>` : ""}
-        ${when ? `<span class="jr-time">${esc(when)}</span>` : ""}
+        ${dp ? `<span class="jr-date">${esc(dp.short)}${when ? " (" + esc(when) + ")" : ""}</span>` : (when ? `<span class="jr-date">${esc(when)}</span>` : "")}
         <h3>${esc(j.title)}</h3>
         <p>${esc(j.note || "")}</p>
         ${place}
