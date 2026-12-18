@@ -7,7 +7,7 @@
 
 <!-- ========== SEO & SOCIAL SHARING ========== -->
 <title>Vibha &amp; Baliram · Wedding Invitation</title>
-<meta name="description" content="Together with our families, Vibha &amp; Baliram invite you to celebrate their wedding. Explore the event details, venue and photo gallery.">
+<meta name="description" content="Together with our families, Vibha &amp; Baliram invite you to celebrate their wedding. Explore the event details, hotel and photo gallery.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Vibha &amp; Baliram · We're Getting Married">
 <meta property="og:description" content="You are warmly invited to celebrate the wedding of Vibha &amp; Baliram.">
@@ -1050,7 +1050,7 @@ input,select,textarea{font-size:16px!important}  /* stops focus-zoom on Android/
         <li><a href="#couple">Couple</a></li>
         <li><a href="#events">Events</a></li>
         <li><a href="#gallery">Gallery</a></li>
-        <li><a href="#venue">Venue</a></li>
+        <li><a href="#hotel">Hotel</a></li>
         <li><a href="#approval">Approval</a></li>
       </ul>
     </nav>
@@ -1068,7 +1068,7 @@ input,select,textarea{font-size:16px!important}  /* stops focus-zoom on Android/
       <li><a href="#couple" tabindex="-1"><small>02</small>Couple</a></li>
       <li><a href="#events" tabindex="-1"><small>03</small>Events</a></li>
       <li><a href="#gallery" tabindex="-1"><small>04</small>Gallery</a></li>
-      <li><a href="#venue" tabindex="-1"><small>05</small>Venue</a></li>
+      <li><a href="#hotel" tabindex="-1"><small>05</small>Hotel</a></li>
       <li><a href="#approval" tabindex="-1"><small>06</small>Approval</a></li>
     </ul>
   </nav>
@@ -1240,11 +1240,11 @@ input,select,textarea{font-size:16px!important}  /* stops focus-zoom on Android/
   <!-- ======================================================
        I. VENUE
        ====================================================== -->
-  <section class="venue" id="venue" aria-labelledby="venTitle">
+  <section class="venue" id="hotel" aria-labelledby="venTitle">
     <div class="container">
       <div class="sec-head reveal">
         <span class="script">where</span>
-        <h2 id="venTitle"><span class="mask"><span>The Venue</span></span></h2>
+        <h2 id="venTitle"><span class="mask"><span>The Hotel</span></span></h2>
         <div class="divider" aria-hidden="true"><span class="ln"></span><svg><use href="#flower"/></svg><span class="ln"></span></div>
       </div>
       <div class="venue-grid">
@@ -1631,7 +1631,7 @@ const CONFIG = {
     home: CONFIG.venues.home,
     hotel: Object.assign({}, CONFIG.venues.hotel, { name: CONFIG.venue.name, address: CONFIG.venue.address, mapsUrl: CONFIG.venue.mapsUrl })
   };
-  const vOf = (k) => VENUES[k] || { label: "", icon: "fa-location-dot", name: "[Venue]", address: "[Address]", mapsUrl: "" };
+  const vOf = (k) => VENUES[k] || { label: "", icon: "fa-location-dot", name: "[Hotel]", address: "[Address]", mapsUrl: "" };
   const vLink = (v) => mapsLink(v.mapsUrl, isPlaceholder(v.address) ? "" : `${v.name}, ${v.address}`);
   const vTag = (k, sm) => { const v = vOf(k); return `<span class="venue-tag ${esc(k)}${sm ? " sm" : ""}"><i class="fa-solid ${esc(v.icon || "fa-location-dot")}" aria-hidden="true"></i>${esc(v.label)}</span>`; };
   const dirBtnHtml = (v, label) => {
@@ -1701,7 +1701,7 @@ const CONFIG = {
                  : `<li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>${esc(v.name)}<small>${esc(v.address)}</small></span></li>`}
         </ul>
         <p class="desc">${esc(e.description)}</p>
-        ${dirBtnHtml(dest, isTr ? "Directions to " + (dest.label || "venue") : "")}
+        ${dirBtnHtml(dest, isTr ? "Directions to " + (dest.label || "hotel") : "")}
       </div>`;
     setImg($("img", art), e.image, e.title, 640, 360);
     curGroup.appendChild(art);
@@ -1739,7 +1739,7 @@ const CONFIG = {
     mapWrap.innerHTML = `<iframe title="Map to ${esc(CONFIG.venue.name)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
       src="https://www.google.com/maps?q=${encodeURIComponent(q)}&output=embed"></iframe>`;
   } else {
-    mapWrap.innerHTML = `<div class="map-ph"><div><i class="fa-solid fa-map-location-dot"></i>The map will appear here once the venue address is added.</div></div>`;
+    mapWrap.innerHTML = `<div class="map-ph"><div><i class="fa-solid fa-map-location-dot"></i>The map will appear here once the hotel address is added.</div></div>`;
   }
 
   /* ---------- Contacts ---------- */
@@ -1864,8 +1864,9 @@ const CONFIG = {
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menuOpen) { setMenu(false); burger.focus(); } });
   window.addEventListener("resize", () => { if (menuOpen && window.innerWidth > 860) setMenu(false); });
 
+  if (location.hash === "#venue") { history.replaceState(null, "", "#hotel"); const ho = document.getElementById("hotel"); if (ho) setTimeout(() => ho.scrollIntoView(), 0); }
   if (location.hash === "#rsvp") { history.replaceState(null, "", "#approval"); const ap = document.getElementById("approval"); if (ap) setTimeout(() => ap.scrollIntoView(), 0); }
-  const navMap = { home: "home", couple: "couple", countdown: "couple", events: "events", invitation: "events", gallery: "gallery", venue: "venue", approval: "approval", contact: "approval" };
+  const navMap = { home: "home", couple: "couple", countdown: "couple", events: "events", invitation: "events", gallery: "gallery", hotel: "hotel", approval: "approval", contact: "approval" };
   const secObs = new IntersectionObserver((entries) => {
     entries.forEach((en) => {
       if (!en.isIntersecting) return;
