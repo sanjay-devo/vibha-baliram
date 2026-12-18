@@ -3002,7 +3002,7 @@ function pdCard(p) {
   d.className = "pd";
   d.innerHTML = `<div class="pd-img"><img alt="" loading="lazy" src="${esc(p.url)}"><span class="tag">${esc(catTitle(p.category))}</span></div>
     <div class="pd-meta"><img alt="" referrerpolicy="no-referrer" src="${esc(p.userPhoto || AV)}"><span>${esc(p.name || "Guest")}<small>${esc(fmtWhen(p.createdAt))}</small></span></div>
-    <div class="pd-act"><button type="button" class="ok" aria-label="Approve" title="Approve"><i class="fa-solid fa-check"></i></button><button type="button" class="no" aria-label="Reject" title="Reject"><i class="fa-solid fa-xmark"></i></button><button type="button" class="info"><i class="fa-regular fa-id-badge"></i>Details</button></div>`;
+    <div class="pd-act"><button type="button" class="ok" aria-label="Approve" title="Approve"><i class="fa-solid fa-check"></i></button><button type="button" class="no" aria-label="Reject" title="Reject"><i class="fa-solid fa-xmark"></i></button><button type="button" class="info">Details</button></div>`;
   const btns = $$("button", d);
   const lock = (v) => btns.forEach((b) => b.disabled = v);
   $(".ok", d).addEventListener("click", async () => {
