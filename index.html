@@ -922,6 +922,8 @@ input,select,textarea{font-size:16px!important}  /* stops focus-zoom on Android/
 .rsvp-box .choice label{letter-spacing:.02em!important;white-space:nowrap;overflow-wrap:normal;font-size:clamp(12.5px,3.6vw,15px)!important;gap:7px!important;padding:8px 6px!important;min-height:54px!important}
 .rsvp-box .choice label i{font-size:1.15em;flex:none}
 #rsvpForm.submitted .att-step,#rsvpForm.submitted .rsvp-reveal,#rsvpForm.submitted .decline-msg{display:none}
+.rsvp-closed .rc-icon{display:block;color:var(--gold);font-size:30px;margin-bottom:6px}
+.rsvp-closed .rc-text{color:var(--muted);margin:8px auto 0;max-width:34ch}
 .thanks-card{text-align:center;padding:clamp(10px,4vw,24px) clamp(4px,3vw,20px) 6px;animation:fadeUp .7s var(--ease) both}
 .tc-ring{width:clamp(70px,20vw,88px);aspect-ratio:1;margin:0 auto 6px;border-radius:50%;background:var(--ivory);display:grid;place-items:center;box-shadow:0 0 0 6px rgba(197,164,109,.12)}
 .tc-ring svg{width:80%;height:80%;fill:none;stroke-linecap:round;stroke-linejoin:round}
@@ -1356,6 +1358,12 @@ input,select,textarea{font-size:16px!important}  /* stops focus-zoom on Android/
             <button type="button" class="tc-edit" id="tcEdit"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i> Change my answer</button>
           </div>
         </form>
+        <div class="thanks-card rsvp-closed" id="rsvpClosed" hidden>
+          <i class="fa-solid fa-heart rc-icon" aria-hidden="true"></i>
+          <span class="script tc-script">thank you</span>
+          <h3>Responses are now closed</h3>
+          <p class="rc-text">The celebrations have begun. Thank you for your love and blessings.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -1489,6 +1497,7 @@ const CONFIG = {
 
   /* RSVP storage: paste a Google Apps Script Web App URL (or any endpoint
      accepting POST form data). Empty = form explains it is not connected. */
+  rsvpCloseAt: "2027-02-22T17:00:00+05:30",   // after this time the Approval form is removed and a closed message shows
   rsvpEndpoint: "https://rs-chat-sanjay-default-rtdb.firebaseio.com/vibha-baliram.json",
 
   musicUrl: "",               // e.g. "music/shehnai.mp3" — never autoplays
@@ -2234,8 +2243,20 @@ const CONFIG = {
     form.classList.remove("submitted"); $("#thanksCard").hidden = true; status.textContent = "";
   });
 
+  /* Close the Approval form once the wedding starts */
+  const rsvpClose = CONFIG.rsvpCloseAt ? new Date(CONFIG.rsvpCloseAt).getTime() : NaN;
+  const rsvpIsClosed = () => !isNaN(rsvpClose) && Date.now() >= rsvpClose;
+  function closeRsvp() {
+    if (!form.isConnected) return;
+    form.remove();
+    const c = $("#rsvpClosed"); if (c) c.hidden = false;
+    const rb = $('#approval [data-bind="rsvpBy"]'); if (rb) rb.hidden = true;
+  }
+  if (rsvpIsClosed()) closeRsvp();
+  else if (!isNaN(rsvpClose)) { const rcT = setInterval(() => { if (rsvpIsClosed()) { clearInterval(rcT); closeRsvp(); } }, 30000); }
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (rsvpIsClosed()) { closeRsvp(); return; }
     if (!$("#attYes").checked) return;
     if (!validate()) { sBtn.classList.remove("shake"); void sBtn.offsetWidth; sBtn.classList.add("shake"); return; }
     const d = rsvpData();
