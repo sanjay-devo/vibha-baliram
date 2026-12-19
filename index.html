@@ -2059,7 +2059,7 @@ const CONFIG = {
       place = `<div class="jr-place"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>${esc(v.name)}<small>${esc(v.address)}</small></span></div>${dirBtnHtml(v)}`;
     } else if (j.from && j.to) {
       const to = vOf(j.to);
-      place = `<div class="jr-place"><i class="fa-solid fa-route" aria-hidden="true"></i><span>${esc(vOf(j.from).label)} → ${esc(to.label)}</span></div>${dirBtnHtml(to, "Directions to " + (to.label || "hotel"))}`;
+      place = `<div class="jr-place"><i class="fa-solid fa-route" aria-hidden="true"></i><span>${esc(vOf(j.from).label)} → ${esc(to.label)}</span></div><div class="jr-place"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>${esc(to.name)}<small>${esc(to.address)}</small></span></div>${dirBtnHtml(to, "Directions to " + (to.label || "hotel"))}`;
     }
     const when = j.time ? timeText(j.time) : (j.label || "");
     li.innerHTML = `
