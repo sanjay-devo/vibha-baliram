@@ -1895,7 +1895,7 @@ const CONFIG = {
   eventsIntro: "From Haldi at home to the wedding at the hotel, here is how the celebrations unfold. We would love for you to join us.",
 
   /* Wedding timeline: the only list of events on the website (the Hindi card has its own list in cardHi).
-     date "YYYY-MM-DD"; time "HH:MM" or label (e.g. "Afternoon"); venue = "home" | "hotel";
+     date "YYYY-MM-DD"; time "HH:MM" or label (e.g. "Afternoon"); venue = "home" | "hotel"; hidePlace: true hides the address & Directions button;
      transfer steps use from/to. icon = Font Awesome name. */
   journey: [
     { date: "2027-02-20", title: "Haldi & Mati Mangal", venue: "home", icon: "fa-seedling",
@@ -1904,9 +1904,9 @@ const CONFIG = {
       note: "A grand lunch feast for family and guests" },
     { date: "2027-02-22", time: "17:00", title: "Departure for Hotel", from: "home", to: "hotel", icon: "fa-bus",
       note: "Buses and cars arranged for all guests" },
-    { date: "2027-02-22", label: "Evening", title: "Tilak & Wedding", venue: "hotel", icon: "fa-ring",
+    { date: "2027-02-22", label: "Evening", title: "Tilak & Wedding", venue: "hotel", hidePlace: true, icon: "fa-ring",
       note: "Tilak ceremony, followed by the wedding rituals" },
-    { date: "2027-02-23", title: "Vidaai", venue: "hotel", icon: "fa-heart",
+    { date: "2027-02-23", title: "Vidaai", venue: "hotel", hidePlace: true, icon: "fa-heart",
       note: "Bride's farewell with love and blessings" }
   ],
 
@@ -2054,7 +2054,7 @@ const CONFIG = {
     li.className = "jr-step reveal" + (kind ? " " + kind : "");
     const dp = j.date ? dParts(j.date) : null;
     let place = "";
-    if (j.venue) {
+    if (j.venue && !j.hidePlace) {
       const v = vOf(j.venue);
       place = `<div class="jr-place"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>${esc(v.name)}<small>${esc(v.address)}</small></span></div>${dirBtnHtml(v)}`;
     } else if (j.from && j.to) {
