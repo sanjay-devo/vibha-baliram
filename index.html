@@ -377,7 +377,8 @@ section{position:relative;padding:var(--sec) 0}
 .jr-step::before{content:"";position:absolute;left:26px;top:54px;bottom:0;width:1px;background:linear-gradient(var(--gold),var(--gold-soft))}
 .jr-step:last-child::before{display:none}
 .jr-dot{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--white);border:1px solid var(--gold);color:var(--gold);font-size:19px;position:relative;z-index:1;box-shadow:0 0 0 6px var(--ivory);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
-.jr-step.hotel .jr-dot{background:var(--brown);border-color:var(--brown);color:var(--ivory)}
+.jr-step.hotel .jr-dot{background:var(--brown);border-color:var(--brown);color:var(--ivory);--jr-in:var(--brown)}
+.jr-svg{width:1.7em;height:1.7em;display:block}
 .jr-step.transfer .jr-dot{background:var(--champagne);border-color:var(--gold);color:var(--brown)}
 .jr-side{display:none}
 .jr-body{padding-top:4px;min-width:0}
@@ -1214,6 +1215,38 @@ input,select,textarea{font-size:16px!important}  /* stops focus-zoom on Android/
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <!-- Lotus flower -->
+<symbol id="ic-haldi" viewBox="0 0 24 24">
+  <path d="M12 2.2c.9 1.3.9 2.6 0 3.6-.9-1-.9-2.3 0-3.6z" fill="currentColor"/>
+  <path d="M9.2 3.6c1.4.4 2.2 1.4 2.3 2.6-1.4-.2-2.3-1.2-2.3-2.6zM14.8 3.6c0 1.4-.9 2.4-2.3 2.6.1-1.2.9-2.2 2.3-2.6z" fill="currentColor" opacity=".85"/>
+  <path d="M8.6 7h6.8v1.2a1 1 0 0 1-.4.8c2.4 1.1 4 3.4 4 6.1 0 3.5-3 6.2-7 6.2s-7-2.7-7-6.2c0-2.7 1.6-5 4-6.1a1 1 0 0 1-.4-.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M6.6 14.2h10.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+  <circle cx="9" cy="17" r=".9" fill="currentColor"/><circle cx="12" cy="17.6" r=".9" fill="currentColor"/><circle cx="15" cy="17" r=".9" fill="currentColor"/>
+</symbol>
+<symbol id="ic-bhoj" viewBox="0 0 24 24">
+  <circle cx="12" cy="13" r="8.6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="12" cy="13" r="6.6" fill="none" stroke="currentColor" stroke-width=".8" opacity=".55"/>
+  <circle cx="8.6" cy="10.6" r="1.6" fill="currentColor"/>
+  <circle cx="15.4" cy="10.6" r="1.6" fill="currentColor"/>
+  <circle cx="8.6" cy="15.4" r="1.6" fill="currentColor" opacity=".8"/>
+  <circle cx="15.4" cy="15.4" r="1.6" fill="currentColor" opacity=".8"/>
+  <circle cx="12" cy="13" r="1.1" fill="currentColor" opacity=".6"/>
+  <path d="M9 1.8c-.6.7.6 1.2 0 2M12 1.3c-.6.8.6 1.3 0 2.2M15 1.8c-.6.7.6 1.2 0 2" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+</symbol>
+<symbol id="ic-vivah" viewBox="0 0 24 24">
+  <path d="M12 2.5c2.6 2.6 3.9 4.8 3.9 6.8a3.9 3.9 0 0 1-7.8 0c0-1.2.5-2.3 1.4-3.3.2 1 .7 1.6 1.3 1.9-.4-1.9 0-3.7 1.2-5.4z" fill="currentColor"/>
+  <path d="M12 9.2c.9.9 1.3 1.6 1.3 2.3a1.3 1.3 0 0 1-2.6 0c0-.7.4-1.4 1.3-2.3z" fill="var(--jr-in,#fff)"/>
+  <path d="M4 14.6h16M5.5 14.6l1.6 6h9.8l1.6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M8.2 17.5h7.6" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity=".7"/>
+</symbol>
+<symbol id="ic-doli" viewBox="0 0 24 24">
+  <path d="M12 2.6v1.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+  <path d="M5.2 9.2C5.8 6.2 8.6 4.2 12 4.2s6.2 2 6.8 5z" fill="currentColor"/>
+  <path d="M1.8 10.2h20.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M6.2 10.2v8.4h11.6v-8.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M9.4 18.6v-4.2a2.6 2.6 0 0 1 5.2 0v4.2" fill="none" stroke="currentColor" stroke-width="1.3"/>
+  <path d="M6.2 12.4c1.2.9 2.2.9 3.2 0M14.6 12.4c1 .9 2 .9 3.2 0" fill="none" stroke="currentColor" stroke-width="1" opacity=".75"/>
+  <path d="M5.4 20.6h13.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+</symbol>
     <symbol id="lotus" viewBox="0 0 64 40">
       <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
         <path d="M32 36C26 28 26 14 32 4c6 10 6 24 0 32z"/>
@@ -1811,17 +1844,17 @@ const CONFIG = {
 
   /* Wedding timeline: the only list of events on the website (the Hindi card has its own list in cardHi).
      date "YYYY-MM-DD"; time "HH:MM" or label (e.g. "Afternoon"); venue = "home" | "hotel"; hidePlace: true hides the address & Directions button;
-     transfer steps use from/to. icon = Font Awesome name. */
+     transfer steps use from/to. icon = Font Awesome name; svg = custom icon id (ic-haldi, ic-bhoj, ic-vivah, ic-doli) shown instead of icon. */
   journey: [
-    { date: "2027-02-20", title: "Haldi & Mati Mangal", venue: "home", icon: "fa-seedling",
+    { date: "2027-02-20", title: "Haldi & Mati Mangal", venue: "home", icon: "fa-seedling", svg: "ic-haldi",
       note: "Haldi and Mati Mangal ceremonies with the family" },
-    { date: "2027-02-21", label: "Afternoon", title: "Preetibhoj", icon: "fa-utensils",
+    { date: "2027-02-21", label: "Afternoon", title: "Preetibhoj", icon: "fa-utensils", svg: "ic-bhoj",
       note: "A grand lunch feast for family and guests" },
     { date: "2027-02-22", time: "17:00", title: "Departure for Hotel", from: "home", to: "hotel", icon: "fa-bus",
       note: "Buses and cars arranged for all guests" },
-    { date: "2027-02-22", label: "Evening", title: "Tilak & Wedding", venue: "hotel", hidePlace: true, icon: "fa-ring",
+    { date: "2027-02-22", label: "Evening", title: "Tilak & Wedding", venue: "hotel", hidePlace: true, icon: "fa-ring", svg: "ic-vivah",
       note: "Tilak ceremony, followed by the wedding rituals" },
-    { date: "2027-02-23", title: "Vidaai", venue: "hotel", hidePlace: true, icon: "fa-heart",
+    { date: "2027-02-23", title: "Vidaai", venue: "hotel", hidePlace: true, icon: "fa-heart", svg: "ic-doli",
       note: "Bride's farewell with love and blessings" }
   ],
 
@@ -1979,7 +2012,7 @@ const CONFIG = {
     const when = j.time ? timeText(j.time) : (j.label || "");
     li.innerHTML = `
       <div class="jr-side" aria-hidden="true">${dp ? `<span class="day">${esc(dp.day)}</span><span class="mon">${esc(dp.mon)}</span><span class="wd">${esc(dp.wd)}${when ? " (" + esc(when) + ")" : ""}</span>` : ""}</div>
-      <span class="jr-dot"><i class="fa-solid ${esc(j.icon || "fa-circle")}" aria-hidden="true"></i></span>
+      <span class="jr-dot">${j.svg ? `<svg class="jr-svg" aria-hidden="true"><use href="#${esc(j.svg)}"/></svg>` : `<i class="fa-solid ${esc(j.icon || "fa-circle")}" aria-hidden="true"></i>`}</span>
       <div class="jr-body">
         ${dp ? `<span class="jr-date">${esc(dp.short)}${when ? " (" + esc(when) + ")" : ""}</span>` : (when ? `<span class="jr-date">${esc(when)}</span>` : "")}
         <h3>${esc(j.title)}</h3>
